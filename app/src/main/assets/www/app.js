@@ -201,7 +201,8 @@ async function openEntry(w, deeper) {
 }
 const closeEntry = () => { $('#detail').classList.remove('open'); $('#scrim').classList.remove('open'); stack.length = 0; };
 $('#entry').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b && known.has(b.dataset.w)) { remember(b.dataset.w); openEntry(b.dataset.w, true); } });
-$('#scrim').onclick = closeEntry;
+$('#scrim').onpointerdown = e => { e.target.down = true; };
+$('#scrim').onclick = e => { if (e.target.down) closeEntry(); e.target.down = false; };   // not the tap that opened it
 /* Pull the sheet down from anywhere on it. While its text is scrolled, the finger scrolls; at the top, it pulls. */
 (() => {
   const d = $('#detail'), text = $('#entry'), dim = $('#scrim'); let y0 = null, x0, t0, dy = 0, mode;
