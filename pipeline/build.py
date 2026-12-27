@@ -106,12 +106,24 @@ def build(wn, ipa_dir, wiki):
 WPOS = {'noun': 'noun', 'verb': 'verb', 'adj': 'adjective', 'adv': 'adverb', 'intj': 'exclamation',
         'prep': 'preposition', 'conj': 'conjunction', 'pron': 'pronoun', 'det': 'determiner'}
 
-def tidy(g):
-    g = re.sub(r'\s+', ' ', g).strip().rstrip('.')
-    if '. ' not in g and re.match(r"(A|An|The|If|You|To|Of|In|Used|When|Something|Someone|[A-Z][a-z]{2,})\b", g) \
-            and (len(g.split()[0]) < 4 or zipf_frequency(g.split()[0], 'en') > 4):
+def tidy(w, g):
+    """'An author is the creator of a work.' -> 'the creator of a work'"""
+    g = re.sub(r'\s+', ' ', g).strip(' :;.')
+    g = re.sub(rf"^(?:(?:a|an|the|someone's) )?{re.escape(w)} (?:is|are|means|refers to) (?=(?:a|an|the|any|someone|something|to|very|when|not|one|things|people)\b)", '', g, flags=re.I)
+    if '. ' not in g and g[:1].isupper() and (len(g.split()[0]) < 4 or g.split()[0].lower() == w
+                                              or zipf_frequency(g.split()[0], 'en') > 4) and not re.match(r'[A-Z]{2}|I\b', g):
         g = g[0].lower() + g[1:]
     return g
+
+
+def leads(w, g):
+    """Good enough to be the first thing you read? Short, one sentence, not circular, not chatty."""
+    root = w[:max(4, len(w) - 3)]
+    return (12 <= len(g) <= 95 and '. ' not in g and '|' not in g and ':' not in g
+            and not re.search(rf'\b{re.escape(root)}', g, re.I)
+            and not re.search(r'\b(you|your|we|section|sb|sth|sex\w*|orgasm|x|y|2|etc)\b', g, re.I)
+            and not re.match(r'(when|if|where|being|having|to have|in \w+,|something that is|used|another|short|slang|informal|more|most|describ|relat)\b', g, re.I)
+            and not re.search(r'\b(needs? someone|this (page|entry|word))\b', g, re.I))
 
 
 def add_wiktionary(words, path, ipa):
@@ -128,8 +140,8 @@ def add_wiktionary(words, path, ipa):
             for s in e.get('senses', []):
                 if s.get('form_of') or s.get('alt_of') or 'form-of' in s.get('tags', []) or not s.get('glosses'):
                     continue
-                g = tidy(s['glosses'][-1])
-                if len(g) < 3 or re.match(r'(the |an? )?(\w+ )?(\w+ )?(plural|past|present|third|participle|comparative|superlative|spelling|abbreviation|short form|form)\b.* of\b', g, re.I):
+                g = tidy(w, s['glosses'][-1])
+                if len(g) < 3 or 'short section needs' in g or re.match(r'(the |an? )?(\w+ )?(\w+ )?(plural|past|present|third|participle|comparative|superlative|spelling|abbreviation|short form|form)\b.* of\b', g, re.I):
                     continue
                 ex = [x['text'].strip() for x in s.get('examples', []) if x.get('text') and len(x['text']) < 160][:2]
                 found[w][pos].append([pos, g, ex, []])
@@ -141,15 +153,16 @@ def add_wiktionary(words, path, ipa):
         d = words.setdefault(w, {'m': [], 'c': 0, 'wk': 1})
         new += 'wk' in d
         main = [m[0] for m in d['m']]                       # most used part of speech first
-        order = sorted(by_pos, key=lambda p: main.index(p) if p in main else 99)
-        better = [m for p in order for m in by_pos[p][:5]]
-        said = {m[1].lower() for m in better}
-        merged = []                                         # keep each part of speech together
-        rest = [m for m in d['m'] if m[1].lower() not in said]
-        for p in dict.fromkeys([*order, *main]):
-            merged += [m for m in better if m[0] == p] + [m for m in rest if m[0] == p]
-        if main and main[0] not in by_pos:                  # Wiktionary misses the main use: WordNet leads
-            merged.sort(key=lambda m: m[0] != main[0])
+        order = list(dict.fromkeys([*main, *by_pos]))
+        merged = []
+        for p in order:
+            old, extra = [m for m in d['m'] if m[0] == p], by_pos.get(p, [])[:5]
+            said = {m[1].lower() for m in old}
+            extra = [m for m in extra if m[1].lower() not in said]
+            first = [m for m in extra[:1] if leads(w, m[1])]
+            if first and p == 'noun' and old and not first[0][1].startswith(('a ', 'an ', 'the ', 'any ', 'some')) and first[0][1].split()[0].endswith('ing'):
+                first = []
+            merged += first + old + [m for m in extra if m not in first]
         d['m'] = merged[:16]
         if 'p' not in d and (sound.get(w) or ipa.get(w)):
             d['p'] = clean_ipa(sound.get(w) or ipa.get(w))
@@ -164,6 +177,8 @@ def is_common(w, d, words, z):
     if re.search(r'fuck|shit|cunt|nigg|^cocks?$|wank|bollock|porn|gangbang|^mong$|^noone$', w):
         return False
     if any(OFFENSIVE.search(m[1]) for m in d['m'][:3]):
+        return False
+    if re.search(r'anal sex|orgasm', d['m'][0][1]):
         return False
     if w.endswith('s') and not w.endswith('ss') and not d['c']:
         base = [w[:-1], w[:-2], w[:-3] + 'y']
