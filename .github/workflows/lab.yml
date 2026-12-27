@@ -1,0 +1,11 @@
+name: Lab
+on: { push: { branches: [lab] } }
+permissions: { contents: write }
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          curl -fsSL --retry 3 -o simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz
+          gh release upload dictionary simple.jsonl.gz --clobber
