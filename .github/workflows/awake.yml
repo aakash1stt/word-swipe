@@ -1,0 +1,13 @@
+name: Keep Supabase awake
+on:
+  schedule: [{ cron: '41 5 */3 * *' }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask for one already saved word
+        run: |
+          KEY=$(grep -oP "KEY = '\K[^']+" app/src/main/assets/www/app.js)
+          curl -fsS --retry 3 -X POST https://gokiqaulbtryavuxuzmz.supabase.co/functions/v1/word-gap -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{"word":"annular"}'

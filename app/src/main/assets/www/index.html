@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Word Swipe</title><link rel="stylesheet" href="style.css"></head>
+<body data-tab="random">
+<nav id="nav">
+  <button data-go="random" aria-label="Random"><svg><use href="#i-cards"/></svg></button>
+  <button data-go="search" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+  <button data-go="mine" aria-label="My words"><svg><use href="#i-mark-fill"/></svg><i id="due" hidden></i></button>
+</nav>
+<main>
+  <section id="random">
+    <div id="feed"></div>
+    <div id="actions">
+      <button id="save" aria-label="Save"><svg><use href="#i-mark"/></svg></button>
+      <button id="next" aria-label="Random word"><svg><use href="#i-shuffle"/></svg></button>
+      <button id="know" aria-label="I know this"><svg><use href="#i-check"/></svg></button>
+    </div>
+  </section>
+  <section id="search">
+    <label class="bar"><svg><use href="#i-search"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Search words"><button id="clear" aria-label="Clear" hidden><svg><use href="#i-close"/></svg></button></label>
+    <div id="results" class="list"></div>
+  </section>
+  <section id="mine">
+    <div class="tabs">
+      <button data-list="saved" aria-label="Saved"><svg><use href="#i-mark-fill"/></svg><b></b></button>
+      <button data-list="history" aria-label="History"><svg><use href="#i-history"/></svg><b></b></button>
+      <button data-list="known" aria-label="Known"><svg><use href="#i-check"/></svg><b></b></button>
+    </div>
+    <div id="mylist" class="list"></div>
+    <button id="review" hidden><svg><use href="#i-play"/></svg><b></b></button>
+  </section>
+</main>
+<aside id="detail"><button id="grip" aria-label="Close"></button><div id="entry"></div></aside>
+<div id="quiz" hidden></div>
+<div id="toast"><span></span><button aria-label="Undo"><svg><use href="#i-undo"/></svg></button></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-cards" viewBox="0 0 24 24"><path d="M2.53 19.65l1.34.56v-9.03l-2.43 5.86c-.41 1.02.08 2.19 1.09 2.61zm19.5-3.7L17.07 3.98c-.31-.75-1.04-1.21-1.81-1.23-.26 0-.53.04-.79.15L7.1 5.95c-.75.31-1.21 1.03-1.23 1.8-.01.27.04.54.15.8l4.96 11.97c.31.76 1.05 1.22 1.83 1.23.26 0 .52-.05.77-.15l7.36-3.05c1.02-.42 1.51-1.59 1.09-2.6zM5.88 19.75c0 1.1.9 2 2 2h1.45l-3.45-8.34v6.34z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></symbol>
+<symbol id="i-mark-fill" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62A8 8 0 0 1 20.1 16l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></symbol>
+</defs></svg>
+<script src="app.js"></script></body></html>

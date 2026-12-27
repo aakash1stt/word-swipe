@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+
+// The dictionary lives in /dict and is packed into the app's assets.
+def packDict = tasks.register('packDict', Copy) {
+    from(rootProject.file('dict')) { into 'dict' }
+    into layout.buildDirectory.dir('dictAssets')
+}
+
+android {
+    namespace 'app.wordswipe'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.wordswipe'
+        minSdk 26
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${versionCode}"
+    }
+    signingConfigs {
+        own { storeFile file('sign.p12'); storePassword 'wordswipe'; keyAlias 'wordswipe'; keyPassword 'wordswipe'; storeType 'PKCS12' }
+    }
+    buildTypes { release { signingConfig signingConfigs.own; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDirs += "$buildDir/dictAssets" } }
+    lint { checkReleaseBuilds false }
+}
+tasks.named('preBuild') { dependsOn packDict }
