@@ -94,6 +94,10 @@ def build(wn, ipa_dir, wiki):
         if forms:
             w['f'] = sorted(forms)
         words[lemma] = w
+    fixes = json.load(open(f'{HERE}/fixes.json', encoding='utf8'))   # broken WordNet lines, corrected by hand
+    for d in words.values():
+        for m in d['m']:
+            m[1] = fixes.get(m[1], m[1])
     if wiki and os.path.exists(wiki):
         add_wiktionary(words, wiki, ipa)
     return words
@@ -102,33 +106,54 @@ def build(wn, ipa_dir, wiki):
 WPOS = {'noun': 'noun', 'verb': 'verb', 'adj': 'adjective', 'adv': 'adverb', 'intj': 'exclamation',
         'prep': 'preposition', 'conj': 'conjunction', 'pron': 'pronoun', 'det': 'determiner'}
 
+def tidy(g):
+    g = re.sub(r'\s+', ' ', g).strip().rstrip('.')
+    if '. ' not in g and re.match(r"(A|An|The|If|You|To|Of|In|Used|When|Something|Someone|[A-Z][a-z]{2,})\b", g) \
+            and (len(g.split()[0]) < 4 or zipf_frequency(g.split()[0], 'en') > 4):
+        g = g[0].lower() + g[1:]
+    return g
+
+
 def add_wiktionary(words, path, ipa):
-    """Words WordNet lacks: new ones, and small ones like 'the' and 'because'."""
-    known, n = set(words), 0
+    """Simple English Wiktionary is written for learners, so its meanings go first and WordNet's follow."""
+    found = collections.defaultdict(lambda: collections.defaultdict(list))
+    sound = {}
     opener = gzip.open if path.endswith('.gz') else open
     with opener(path, 'rt', encoding='utf8') as f:
         for line in f:
             e = json.loads(line)
             w, pos = e.get('word', ''), WPOS.get(e.get('pos'))
-            if e.get('lang_code', 'en') not in ('en', 'simple') or not pos or w in known or not re.fullmatch(r"[a-z][a-z' -]+", w):
+            if e.get('lang_code', 'en') not in ('en', 'simple') or not pos or not re.fullmatch(r"[a-z][a-z' -]*", w):
                 continue
-            ms = []
             for s in e.get('senses', []):
                 if s.get('form_of') or s.get('alt_of') or 'form-of' in s.get('tags', []) or not s.get('glosses'):
                     continue
-                g = s['glosses'][-1].strip().rstrip('.')
-                if re.match(r'(The )?(plural|past|present|third|simple past|comparative|superlative)\b', g):
+                g = tidy(s['glosses'][-1])
+                if len(g) < 3 or re.match(r'(the |an? )?(\w+ )?(\w+ )?(plural|past|present|third|participle|comparative|superlative|spelling|abbreviation|short form|form)\b.* of\b', g, re.I):
                     continue
-                ex = [x['text'] for x in s.get('examples', []) if x.get('text')][:2]
-                ms.append([pos, g, ex, []])
-            if ms:
-                d = words.setdefault(w, {'m': [], 'c': 0, 'wk': 1})
-                d['m'] = (d['m'] + ms)[:14]
-                p = next((x['ipa'] for x in e.get('sounds', []) if x.get('ipa')), None) or ipa.get(w)
-                if p and 'p' not in d:
-                    d['p'] = clean_ipa(p)
-                n += 1
-    print('added from Wiktionary:', n)
+                ex = [x['text'].strip() for x in s.get('examples', []) if x.get('text') and len(x['text']) < 160][:2]
+                found[w][pos].append([pos, g, ex, []])
+            p = next((x['ipa'] for x in e.get('sounds', []) if x.get('ipa')), None)
+            if p:
+                sound.setdefault(w, p)
+    new = 0
+    for w, by_pos in found.items():
+        d = words.setdefault(w, {'m': [], 'c': 0, 'wk': 1})
+        new += 'wk' in d
+        main = [m[0] for m in d['m']]                       # most used part of speech first
+        order = sorted(by_pos, key=lambda p: main.index(p) if p in main else 99)
+        better = [m for p in order for m in by_pos[p][:5]]
+        said = {m[1].lower() for m in better}
+        merged = []                                         # keep each part of speech together
+        rest = [m for m in d['m'] if m[1].lower() not in said]
+        for p in dict.fromkeys([*order, *main]):
+            merged += [m for m in better if m[0] == p] + [m for m in rest if m[0] == p]
+        if main and main[0] not in by_pos:                  # Wiktionary misses the main use: WordNet leads
+            merged.sort(key=lambda m: m[0] != main[0])
+        d['m'] = merged[:16]
+        if 'p' not in d and (sound.get(w) or ipa.get(w)):
+            d['p'] = clean_ipa(sound.get(w) or ipa.get(w))
+    print('Wiktionary: words', len(found), 'of which new', new)
 
 
 OFFENSIVE = re.compile(r'offensive|ethnic slur|\bslur\b|derogatory|obscene|disparag|vulgar', re.I)
