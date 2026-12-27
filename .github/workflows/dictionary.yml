@@ -17,7 +17,20 @@ jobs:
           git clone -q --depth 1 https://github.com/open-dict-data/ipa-dict /tmp/ipa
           curl -fsSL --retry 3 -o /tmp/simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz || echo "::warning::Wiktionary not available this month"
           curl -fsSL --retry 3 -A 'word-swipe (github.com/aakash1stt/word-swipe)' -o /tmp/wiki.bz2 https://dumps.wikimedia.org/simplewiki/latest/simplewiki-latest-pages-articles.xml.bz2 || echo "::warning::Wikipedia text not available this month"
-      - run: python pipeline/build.py /tmp/wn /tmp/ipa /tmp/simple.jsonl.gz /tmp/wiki.bz2
+      - uses: actions/cache@v4
+        with: { path: /tmp/vocab, key: vectors-lg-3.8 }
+      - name: Get word vectors and the full Wiktionary
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if [ ! -f /tmp/vocab/vectors ]; then
+            curl -fsSL --retry 3 -o /tmp/lg.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+            mkdir -p /tmp/vocab && unzip -qoj /tmp/lg.whl 'en_core_web_lg/en_core_web_lg-3.8.0/vocab/*' -d /tmp/vocab
+          fi
+          set -o pipefail
+          curl -fsSL --retry 3 https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl | python pipeline/wikt.py dict/index.txt /tmp/wikt.jsonl.gz \
+            || curl -fsSL --retry 3 https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz | gunzip -c | python pipeline/wikt.py dict/index.txt /tmp/wikt.jsonl.gz \
+            || { echo "::warning::Full Wiktionary not available, using last month's copy"; curl -fsSL -o /tmp/wikt.jsonl.gz https://github.com/aakash1stt/word-swipe/releases/download/dictionary/wikt.jsonl.gz; }
+      - run: python pipeline/build.py /tmp/wn /tmp/ipa /tmp/simple.jsonl.gz /tmp/wiki.bz2 /tmp/wikt.jsonl.gz /tmp/vocab
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
@@ -31,3 +44,4 @@ jobs:
           gh release view dictionary >/dev/null 2>&1 || gh release create dictionary --title "Dictionary data" --notes "The app downloads this by itself." --latest=false
           gh release upload dictionary dict.zip --clobber
           gh release upload dictionary dict/version.json --clobber
+          gh release upload dictionary /tmp/wikt.jsonl.gz --clobber

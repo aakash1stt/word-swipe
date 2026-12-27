@@ -1,6 +1,7 @@
 """Word factory: builds dict/ from open data. No AI involved.
 
 Usage: python pipeline/build.py <english-wordnet dir> <ipa-dict dir> [simplewiktionary.jsonl.gz] [simplewiki.xml.bz2]
+       [wikt.jsonl.gz from wikt.py] [word vectors dir]
 """
 import bz2, collections, glob, gzip, json, math, os, re, sys, time
 import yaml
@@ -288,17 +289,28 @@ def main():
     z = {w: zipf_frequency(w, 'en') if w.isalpha() else 0 for w in words}
     promoted = usage_promote(words, z, a[3] if len(a) > 3 else None)
     os.makedirs(OUT, exist_ok=True)
+    ranker = None
+    if len(a) > 5 and os.path.exists(a[4]) and os.path.isdir(a[5]):
+        from senses import Ranker
+        ranker = Ranker(a[4], a[5], {w for w in words if w.islower()})
+    ranked = 0
     shards, lines, pool, ex, many = [{} for _ in range(SHARDS)], [], 0, 0, 0
     for w in sorted(words, key=lambda w: (w.lower(), w)):
         d = words[w]
         common = is_common(w, d, words, z[w]) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
         pool += common
-        ex += common and bool(d['m'][0][2])
         lines.append('\t'.join([w, str(round(z[w] * 100)), '1' if common else '', ' '.join(d.get('f', []))]).rstrip('\t'))
+        better = ranker.merge(w, [list(m) for m in d['m']]) if ranker and w.islower() else None
+        if better:
+            ranked += 1
+            d['m'], picks = better
+            ex += common and bool(d['m'][picks[0]][2])
         out = {'m': [m[:4] for m in d['m']]}
         if 'p' in d:
             out['p'] = d['p']
-        picks = card_picks(d['m'])
+        if not better:
+            picks = card_picks(d['m'])
+            ex += common and bool(d['m'][0][2])
         if len(picks) > 1:
             out['k'] = picks
             many += common
@@ -308,7 +320,7 @@ def main():
     open(idx, 'w', encoding='utf8').write('\n'.join(lines) + '\n')
     json.dump({'version': int(time.strftime('%Y%m%d%H')), 'words': len(words), 'random': pool, 'new': len(NEW)},
               open(f'{OUT}/version.json', 'w'))
-    print('words', len(words), 'random', pool, 'first meaning has example', ex, 'cards with 2-3 meanings', many, 'new', len(NEW))
+    print('words', len(words), 'random', pool, 'first meaning has example', ex, 'cards with 2-3 meanings', many, 'ranked by use', ranked, 'new', len(NEW))
 
 
 main()

@@ -1,2 +1,4 @@
 wordfreq==3.1.1
 PyYAML>=6
+spacy>=3.8,<4
+numpy
