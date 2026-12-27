@@ -2,7 +2,7 @@
 
 Usage: python pipeline/build.py <english-wordnet dir> <ipa-dict dir> [simplewiktionary.jsonl.gz]
 """
-import glob, gzip, json, math, os, re, sys, time, urllib.parse, urllib.request
+import glob, gzip, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import yaml
 from wordfreq import zipf_frequency
 
@@ -164,19 +164,25 @@ def usage_promote(words, z):
                                     'srnamespace': 0, 'format': 'json'})
         r = urllib.request.Request('https://en.wikipedia.org/w/api.php?' + q,
                                    headers={'User-Agent': 'word-swipe/1.0 (github.com/aakash1stt/word-swipe)'})
-        time.sleep(.3)
-        return json.load(urllib.request.urlopen(r, timeout=20))['query']['searchinfo']['totalhits']
+        for wait in (1, 15, 45, 90):
+            time.sleep(wait)
+            try:
+                return json.load(urllib.request.urlopen(r, timeout=20))['query']['searchinfo']['totalhits']
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    raise
+        raise RuntimeError('Wikipedia is rate limiting')
     try:
-        edge = sorted(w for w in words if 2.5 <= z[w] < 2.55 and words[w]['c'] and w.isalpha() and w.islower())[::12][:40]
+        edge = sorted(w for w in words if 2.5 <= z[w] < 2.55 and words[w]['c'] and w.isalpha() and w.islower())[::20][:25]
         line = sorted(hits(w) for w in edge)[len(edge) // 2]
         todo = [w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w) and w not in memo
-                and (words[w].get('wk') or w in NEW)][:400]
+                and (words[w].get('wk') or w in NEW)][:300]
         for w in todo:
             memo[w] = hits(w) >= line
-        json.dump(memo, open(path, 'w'), indent=0, sort_keys=True)
         print('usage line', line, 'checked', len(todo))
     except Exception as e:
-        print('usage check skipped:', e)
+        print('usage check stopped early:', e)
+    json.dump(memo, open(path, 'w'), indent=0, sort_keys=True)
     return memo
 
 
