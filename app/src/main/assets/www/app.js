@@ -43,15 +43,16 @@ function entry(w) {
   }
   return shards.get(n).then(s => s[w]);
 }
-/* Missing example? Ask once, keep it for good. */
+/* Missing example? Ask once and keep it, for as long as the meaning it was written for stays the same. */
 const asking = new Map();
-function gap(w) {
-  if (S.gaps[w]) return Promise.resolve(S.gaps[w]);
+const kept = (w, d) => S.gaps[w]?.m === d.m[0][1] ? S.gaps[w] : null;
+function gap(w, d) {
+  if (kept(w, d)) return Promise.resolve(S.gaps[w]);
   if (!navigator.onLine) return Promise.resolve(null);
   if (!asking.has(w)) asking.set(w, fetch(API, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
     body: JSON.stringify({ word: w }), signal: AbortSignal.timeout(20000),
-  }).then(r => r.ok ? r.json() : null).then(g => { if (g?.example) { S.gaps[w] = g; store('gaps'); return g; } return null; })
+  }).then(r => r.ok ? r.json() : null).then(g => { if (g?.example) { S.gaps[w] = g = { example: g.example, ipa: g.ipa, m: d.m[0][1] }; store('gaps'); return g; } return null; })
     .catch(() => null).finally(() => asking.delete(w)));
   return asking.get(w);
 }
@@ -99,7 +100,7 @@ function card(i) {
   el.querySelector('.ipa').onclick = e => { e.stopPropagation(); say(w); };
   cards.set(i, el);
   el.ready = entry(w).then(d => {
-    const m = d.m[0], g = S.gaps[w];
+    const m = d.m[0], g = kept(w, d); el.data = d;
     el.querySelector('.ipa span').innerHTML = ipa(d.p || g?.ipa);
     el.querySelector('.def').innerHTML = `<span class="pos">${m[0]}</span> ${esc(m[1])}`;
     const x = m[2][0] || g?.example;
@@ -129,7 +130,7 @@ function show(i) {
     if (!el.need || trail[at] !== w) return;
     const box = el.querySelector('.gap');
     if (navigator.onLine) box.innerHTML = shim;
-    const g = await gap(w);
+    const g = await gap(w, el.data);
     box.innerHTML = g ? eg(g.example, w) : '';
     if (g) { el.need = false; box.firstChild.classList.add('fade'); const p = el.querySelector('.ipa span'); if (!p.textContent) p.innerHTML = ipa(g.ipa); }
   }), 350);
@@ -159,7 +160,7 @@ const wide = () => matchMedia('(min-width:720px) and (min-height:481px)').matche
 let current = null;
 async function openEntry(w) {
   current = w; const d = await entry(w); if (current !== w || !d) return;
-  const g = S.gaps[w]; let html = '', pos = null;
+  const g = kept(w, d); let html = '', pos = null;
   for (const [i, [p, def, ex, syn]] of d.m.entries()) {
     if (p !== pos) { html += (pos ? '</ol>' : '') + `<h3>${p}</h3><ol>`; pos = p; }
     const xs = ex.length || i ? ex : g ? [g.example] : null;
@@ -178,7 +179,7 @@ async function openEntry(w) {
     if (navigator.onLine) box.innerHTML = shim;
     if (wide() && document.body.dataset.tab === 'random') await new Promise(r => setTimeout(r, 350));
     if (current !== w) return;
-    const n = await gap(w);
+    const n = await gap(w, d);
     if (current === w) box.innerHTML = n ? eg(n.example, w) : '';
   }
 }
@@ -264,7 +265,7 @@ function startQuiz() { quiz = { q: dueWords().slice(0, 20), n: 0 }; quiz.total =
 function endQuiz() { quiz = null; $('#quiz').hidden = true; paint(); }
 async function ask() {
   const w = quiz.q[0]; if (!w) return endQuiz();
-  const d = await entry(w), m = d.m[0], x = m[2][0] || S.gaps[w]?.example;
+  const d = await entry(w), m = d.m[0], x = m[2][0] || kept(w, d)?.example;
   $('#quiz').innerHTML = `<div class="top"><button aria-label="Close">${icon('close')}</button><div class="track"><i style="width:${quiz.n / quiz.total * 100}%"></i></div></div>
     <div class="face"><h1>${esc(w)}</h1><div class="hint">${icon('cards')}</div></div><div class="ans"></div>`;
   $('#quiz .top button').onclick = endQuiz;

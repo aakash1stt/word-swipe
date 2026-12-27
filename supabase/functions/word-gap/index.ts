@@ -25,21 +25,21 @@ Deno.serve(async (req) => {
   try { word = String((await req.json()).word ?? ""); } catch { /* handled below */ }
   if (!word || word.length > 60) return reply({ error: "bad word" }, 400);
 
-  const hit = await db.from("word_gaps").select("example, ipa").eq("word", word).maybeSingle();
-  if (hit.data) return reply(hit.data);
-
   const res = await fetch(`${DICT}${shard(word)}.json`);
   if (!res.ok) return reply({ error: "dictionary unavailable" }, 503);
   const entry = (await res.json())[word];
   if (!entry) return reply({ error: "unknown word" }, 404);
   const [pos, meaning] = entry.m[0];
 
+  const hit = await db.from("word_gaps").select("example, ipa").eq("word", word).eq("meaning", meaning).maybeSingle();
+  if (hit.data) return reply(hit.data);
+
   const slot = await db.rpc("take_gap_slot", { cap: DAILY_CAP });
   if (slot.error) { console.error(slot.error.message); return reply({ error: "busy" }, 503); }
   if (!slot.data) return reply({ error: "daily limit" }, 429);
 
   const prompt = `Write one natural example sentence for a learner's dictionary.\nWord: ${word} (${pos})\nMeaning: ${meaning}\n` +
-    `Rules: use the word itself in exactly this meaning; 8 to 16 words; everyday modern English; the sentence should help a reader guess the meaning. ` +
+    `Rules: use the word itself in exactly this meaning; 8 to 16 words; everyday modern English; the sentence should help a reader guess the meaning; anything stated as fact must be true. ` +
     `Also give the British IPA pronunciation without slashes.`;
   for (const model of MODELS) {
     try {
@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
       if (!r.ok) { console.error(model, r.status, (await r.text()).slice(0, 300)); continue; }
       const parts = (await r.json()).candidates?.[0]?.content?.parts ?? [];
       const out = JSON.parse(parts.map((p: { text?: string }) => p.text ?? "").join(""));
-      const row = { word, example: String(out.example).trim().slice(0, 240), ipa: String(out.ipa ?? "").replaceAll("/", "").trim().slice(0, 60) || null };
+      const row = { word, meaning, example: String(out.example).trim().slice(0, 240), ipa: String(out.ipa ?? "").replaceAll("/", "").trim().slice(0, 60) || null };
       if (!row.example) continue;
       await db.from("word_gaps").upsert(row);
       return reply({ example: row.example, ipa: row.ipa });

@@ -121,7 +121,7 @@ def leads(w, g):
     root = w[:max(4, len(w) - 3)]
     return (12 <= len(g) <= 95 and '. ' not in g and '|' not in g and ':' not in g
             and not re.search(rf'\b{re.escape(root)}', g, re.I)
-            and not re.search(r'\b(you|your|we|section|sb|sth|sex\w*|orgasm|x|y|2|etc)\b', g, re.I)
+            and not re.search(r'\b(you|your|we|them|section|sb|sth|sex\w*|orgasm|x|y|2|etc)\b', g, re.I)
             and not re.match(r'(when|if|where|being|having|to have|in \w+,|something that is|used|another|short|slang|informal|more|most|describ|relat)\b', g, re.I)
             and not re.search(r'\b(needs? someone|this (page|entry|word))\b', g, re.I))
 
@@ -160,6 +160,8 @@ def add_wiktionary(words, path, ipa):
             said = {m[1].lower() for m in old}
             extra = [m for m in extra if m[1].lower() not in said]
             first = [m for m in extra[:1] if leads(w, m[1])]
+            if first and p == 'noun' and old and re.match(r'(to|when|things) ', first[0][1]):
+                first = []
             if first and p == 'noun' and old and not first[0][1].startswith(('a ', 'an ', 'the ', 'any ', 'some')) and first[0][1].split()[0].endswith('ing'):
                 first = []
             merged += first + old + [m for m in extra if m not in first]
