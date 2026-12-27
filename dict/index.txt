@@ -3926,7 +3926,7 @@ Alhazen	121
 Ali	431
 Ali Baba	0
 alias	346	1
-alibi	310
+alibi	310	1
 alicante bouschet	0
 Alice B. Toklas	0
 Alice Hamilton	0
@@ -5177,7 +5177,6 @@ Ammotragus	0
 Ammotragus lervia	0
 ammunition	391	1
 ammunition chest	0
-amn't	0
 amnesia	334	1
 amnesiac	233
 amnesic	178
@@ -8542,7 +8541,7 @@ arrowworm	0
 arroyo	295	1
 arroyo willow	0
 arroz con pollo	0
-arse	357
+arse	357	1
 arse about	0
 arse around	0
 arsehole	280
@@ -8956,7 +8955,6 @@ as if	0
 as if by magic	0
 as it is	0
 as it were	0
-as long as	0
 as luck would have it	0
 as much as possible	0
 as needed	0
@@ -9367,7 +9365,7 @@ assets	456
 asseverate	0
 asseveration	0
 asseverator	0
-asshole	434
+asshole	434	1
 assibilate	0
 assibilation	0
 assiduity	133
@@ -10089,7 +10087,7 @@ attache	255	1
 attache case	0
 attached	452	1
 attachment	388	1
-attack	509
+attack	509	1
 attack aircraft	0
 attack aircraft carrier	0
 attack dog	0
@@ -10912,7 +10910,7 @@ aweless	0
 awesome	492	1
 awestricken	0
 awestruck	241
-awful	446
+awful	446	1
 awfully	341	1
 awfulness	222
 awheel	0
@@ -11912,7 +11910,7 @@ BAN	455
 ban	455	1	bani banned banning
 banal	288	1
 banality	242
-banana	400
+banana	400	1
 banana boat	0
 banana bread	0
 banana family	0
@@ -12736,7 +12734,7 @@ basswood	205
 Bast	259
 bast	259
 bast fiber	0
-bastard	389
+bastard	389	1
 bastard feverfew	0
 bastard indigo	0
 bastard lignum vitae	0
@@ -15138,7 +15136,7 @@ birch tree	0
 birchbark	126
 birchbark canoe	0
 birchen	0
-bird	463	1
+bird	463
 bird cherry	0
 bird cherry tree	0
 bird dog	0
@@ -15637,7 +15635,7 @@ blackback flounder	0
 blackball	189
 Blackbeard	256
 blackbeetle	0
-blackberry	365		blackberried
+blackberry	365	1	blackberried
 blackberry bush	0
 blackberry liqueur	0
 blackberry-lily	0
@@ -16400,7 +16398,7 @@ blue-winged teal	0
 blueback salmon	0
 Bluebeard	218
 bluebell	253
-blueberry	330
+blueberry	330	1
 blueberry bush	0
 blueberry liqueur	0
 blueberry pie	0
@@ -16408,7 +16406,7 @@ blueberry root	0
 blueberry soup	0
 blueberry yogurt	0
 bluebill	0
-bluebird	291	1
+bluebird	291
 bluebonnet	191
 bluebottle	166
 bluecoat	174
@@ -17611,7 +17609,7 @@ Bouyei	0
 bovid	119
 Bovidae	120
 Bovinae	0
-bovine	301
+bovine	301	1
 bovine spongiform encephalitis	0
 Bovini	0
 Bovril	183
@@ -19377,7 +19375,7 @@ bulkhead	275	1
 bulkiness	154
 bulky	330	1	bulkier bulkiest
 Bull	434
-bull	434
+bull	434	1
 bull bay	0
 bull fiddle	0
 bull market	0
@@ -19479,7 +19477,7 @@ bum-rush	0
 bumble	297	1
 bumble bee	0
 bumble-bee	0
-bumblebee	292	1
+bumblebee	292
 bumbler	133
 bumbling	280	1
 bumboat	0
@@ -19677,7 +19675,7 @@ burl	243
 burlap	269	1
 burlap bag	0
 burled	119
-burlesque	310	1
+burlesque	310
 Burlington	350
 burly	282	1	burlier burliest
 Burma	357
@@ -19919,7 +19917,7 @@ bustle	298	1
 bustle about	0
 bustling	316	1
 busty	307	1	bustier bustiest
-busy	475		busied busier busiest
+busy	475	1	busied busier busiest
 busy bee	0
 busybodied	0
 busybody	213
@@ -19994,7 +19992,7 @@ butterball	204
 butterbean	160
 butterbur	129
 buttercrunch	0
-buttercup	279
+buttercup	279	1
 buttercup family	0
 buttercup squash	0
 butterfat	177
@@ -20107,7 +20105,7 @@ buzz	405	1
 buzz bomb	0
 buzz off	0
 buzz saw	0
-buzzard	283	1
+buzzard	283
 Buzzards Bay	0
 buzzer	340	1
 buzzing	365	1
@@ -21419,7 +21417,7 @@ Canna indica	0
 canna lily	0
 Cannabidaceae	0
 cannabin	0
-cannabis	403
+cannabis	403	1
 Cannabis indica	0
 cannabis resin	0
 Cannabis sativa	0
@@ -23816,14 +23814,14 @@ censored	338	1
 censorial	127
 censoring	297	1
 censorious	194
-censorship	385	1
+censorship	385
 censurable	0
 censure	294	1
 census	419	1
 Census Bureau	0
 census suffrage	0
 census taker	0
-cent	483
+cent	483	1
 cental	151
 centare	0
 centas	0
@@ -26912,7 +26910,7 @@ citrous fruit	0
 citrulline	179
 Citrullus	113
 Citrullus vulgaris	0
-citrus	358
+citrus	358	1
 Citrus aurantifolia	0
 Citrus aurantium	0
 Citrus bergamia	0
@@ -28294,7 +28292,7 @@ coaxial	279	1
 coaxial cable	0
 coaxing	252	1
 coaxingly	0
-cob	304
+cob	304	1
 cobalamin	166
 cobalt	337	1
 cobalt 60	0
@@ -30421,7 +30419,7 @@ condolent	0
 condom	360	1
 condominium	310	1
 condonation	119
-condone	317	1
+condone	317
 condor	296	1
 Condorcet	210
 conduce	147
@@ -32512,7 +32510,6 @@ coughing	346	1
 coughing up	0
 could	606	1
 coulda	292	1
-couldn't	0
 coulisse	0
 Coulomb	239
 coulomb	239
@@ -33119,7 +33116,7 @@ crankshaft	279	1
 cranky	315	1	crankier crankiest
 crannied	0
 cranny	245
-crap	440		crapped crapping
+crap	440	1	crapped crapping
 crap game	0
 crap shooting	0
 crap up	0
@@ -34255,7 +34252,7 @@ cuculiform bird	0
 Cuculiformes	0
 Cuculus	0
 Cuculus canorus	0
-cucumber	341
+cucumber	341	1
 cucumber tree	0
 cucumber vine	0
 cucumber-shaped	0
@@ -35569,7 +35566,7 @@ dancing lady orchid	0
 dancing partner	0
 dancing school	0
 dancing-master	0
-dandelion	290
+dandelion	290	1
 dandelion green	0
 dander	221
 Dandie Dinmont	0
@@ -37801,7 +37798,7 @@ derobe	0
 derogate	162
 derogation	206
 derogative	125
-derogatory	324	1
+derogatory	324
 derp	257	1
 derpily	0
 derpy	203
@@ -38616,7 +38613,7 @@ dichromatism	0
 dichromatopsia	0
 dichromia	0
 dichromic acid	0
-dick	470
+dick	470	1
 Dick Fosbury	0
 Dick test	0
 Dick Turpin	0
@@ -38707,7 +38704,6 @@ dideoxyinosine	0
 Diderot	239
 didgeridoo	224
 Didion	209
-didn't	0
 Dido	265
 Didrikson	133
 die	507	1	dying
@@ -38925,7 +38921,7 @@ dik-dik	0
 dika	149
 dika bread	0
 dika nut	0
-dike	285
+dike	285	1
 Dilantin	177
 dilapidate	0
 dilapidated	305	1
@@ -39306,7 +39302,7 @@ dirigible	216
 diriment impediment	0
 dirk	343	1
 dirndl	172
-dirt	424
+dirt	424	1
 dirt ball	0
 dirt bike	0
 dirt cheap	0
@@ -39843,7 +39839,7 @@ disorienting	249
 disown	272	1
 disowning	213
 disownment	0
-disparage	258	1
+disparage	258
 disparagement	216
 disparager	0
 disparaging	288	1
@@ -40498,9 +40494,8 @@ doe	384	1
 DOEI	0
 doer	265	1
 doeskin	109
-doesn't	0
 doff	211
-dog	510		dogged dogging
+dog	510	1	dogged dogging
 dog bent	0
 dog biscuit	0
 dog bite	0
@@ -40633,7 +40628,7 @@ doll	406	1
 doll up	0
 doll's eyes	0
 doll's house	0
-dollar	459
+dollar	459	1
 dollar bill	0
 dollar diplomacy	0
 dollar mark	0
@@ -40764,7 +40759,6 @@ Don Luchino Visconti Conte di Modrone	0
 Don Marquis	0
 Don Quixote	0
 Don River	0
-don't	0
 don't-know	0
 Dona	294
 Donald A. Glaser	0
@@ -44327,7 +44321,7 @@ Ellison	340
 Ellsworth	295
 Ellul	164
 ellwand	0
-elm	336
+elm	336	1
 elm family	0
 elm tree	0
 Elmer Ambrose Sperry	0
@@ -45460,7 +45454,6 @@ entrepot	144
 entrepreneur	399	1
 entrepreneurial	340	1
 entresol	0
-entrigue	0
 entropy	328	1
 entrust	287	1
 entry	467	1
@@ -46870,7 +46863,7 @@ eureka	332
 eurhythmics	0
 eurhythmy	0
 Euripides	264
-euro	409
+euro	409	1
 euro-trance	0
 Eurobabble	0
 Eurocentric	231
@@ -48314,7 +48307,7 @@ fag out	0
 Fagaceae	108
 Fagales	0
 fagged	147
-faggot	348
+faggot	348	1
 faggot stitch	0
 faggot up	0
 faggoting	0
@@ -48387,7 +48380,7 @@ fairness	377	1
 fairness commission	0
 fairway	293	1
 fairway crested wheat grass	0
-fairy	408
+fairy	408	1
 fairy armadillo	0
 fairy bell	0
 fairy bluebird	0
@@ -48444,7 +48437,7 @@ Falco rusticolus	0
 Falco sparverius	0
 Falco subbuteo	0
 Falco tinnunculus	0
-falcon	374	1
+falcon	374
 falcon-gentil	0
 falcon-gentle	0
 falconer	281	1
@@ -53952,7 +53945,7 @@ framed	390	1
 framer	212
 framework	429	1
 framing	358	1
-franc	311
+franc	311	1
 franc-tireur	0
 France	494
 Frances Eliza Hodgson Burnett	0
@@ -56485,7 +56478,7 @@ generative AI	0
 generative artificial intelligence	0
 generative grammar	0
 generator	394	1
-generic	411
+generic	411	1
 generic drug	0
 generic noun	0
 generic wine	0
@@ -56656,7 +56649,7 @@ genuflexion	0
 genuine	437	1
 genuinely	410	1
 genuineness	232
-genus	373	1	genera genus
+genus	373		genera genus
 genus Abelia	0
 genus Abelmoschus	0
 genus Abies	0
@@ -61715,7 +61708,7 @@ Gnostic	277
 gnostic	277
 Gnosticism	236
 GNP	240
-gnu	304	1
+gnu	304
 gnu goat	0
 go	603		goes gone went
 go a long way	0
@@ -62772,7 +62765,7 @@ granulose	104
 Granville Stanley Hall	0
 granville wilt	0
 Granville-Barker	0
-grape	370
+grape	370	1
 grape arbor	0
 grape arbour	0
 grape fern	0
@@ -63910,7 +63903,7 @@ guaranine	0
 guarantee	444	1
 guarantor	279	1
 guaranty	259	1
-guard	473
+guard	473	1
 guard boat	0
 guard dog	0
 guard duty	0
@@ -64319,7 +64312,7 @@ gutsy	273	1	gutsier gutsiest
 gutta balata	0
 gutta-percha	0
 gutta-percha tree	0
-gutter	338	1
+gutter	338
 gutter press	0
 guttersnipe	148
 Guttiferae	0
@@ -64589,7 +64582,6 @@ Hadith	299
 hadith	299
 hadj	187		hadjes
 hadji	223
-hadn't	0
 Hadrian	270
 Hadrian's Wall	0
 hadron	268	1
@@ -65775,7 +65767,6 @@ Hasidic	251
 Hasidim	195
 Hasidism	172
 haslet	158
-hasn't	0
 hasp	177
 Hassam	170
 Hassel	196
@@ -65901,7 +65892,6 @@ have-not	0
 Havel	248
 havelock	250	1
 haven	413	1
-haven't	0
 Haverhill fever	0
 haversack	172
 Haversian canal	0
@@ -66308,7 +66298,7 @@ heath violet	0
 heathen	310	1
 heathenish	122
 heathenism	146
-heather	387	1
+heather	387
 heather bell	0
 heather mixture	0
 heathfowl	0
@@ -66820,7 +66810,7 @@ Hemitripterus americanus	0
 hemizygos vein	0
 hemizygous vein	0
 hemline	191
-hemlock	286
+hemlock	286	1
 hemlock tree	0
 hemlock water dropwort	0
 hemming-stitch	0
@@ -67268,7 +67258,7 @@ Herrenvolk	113
 herrerasaur	0
 herrerasaurus	0
 Herrick	272
-herring	348	1
+herring	348
 herring gull	0
 herring hog	0
 herring salad	0
@@ -68352,7 +68342,7 @@ hollowly	132
 hollowness	195
 hollowware	0
 Holly	388
-holly	388
+holly	388	1
 holly family	0
 holly fern	0
 holly-leaf cherry	0
@@ -68589,7 +68579,7 @@ Hominoidea	0
 hominy	199
 hominy grits	0
 hommos	0
-homo	361	1
+homo	361
 Homo erectus	0
 Homo habilis	0
 Homo heidelbergensis	0
@@ -73407,7 +73397,7 @@ Innocent XI	0
 Innocent XII	0
 innocently	288	1
 Innocents' Day	0
-innocuous	306	1
+innocuous	306
 innominate artery	0
 innominate bone	0
 innominate vein	0
@@ -73432,7 +73422,7 @@ inoculation	266	1
 inoculator	0
 inoculum	202		inocula
 inodorous	0
-inoffensive	256	1
+inoffensive	256
 inoffensively	134
 inoperable	276	1
 inoperative	238
@@ -73742,7 +73732,7 @@ insulin shock	0
 insulin shock therapy	0
 insulin shock treatment	0
 insulin-dependent diabetes mellitus	0
-insult	399
+insult	399	1
 insulted	352	1
 insulting	370	1
 insultingly	192
@@ -74983,7 +74973,6 @@ Irving Howe	0
 Irving Langmuir	0
 Irvingia	0
 Irvingia gabonensis	0
-is	707
 Isaac	393
 Isaac Asimov	0
 Isaac Bashevis Singer	0
@@ -75590,7 +75579,7 @@ jaggy	134		jaggier jaggiest
 Jaghatai	0
 Jaghatai language	0
 jagua	119
-jaguar	351
+jaguar	351	1
 jaguarondi	0
 jaguarundi	0
 jaguarundi cat	0
@@ -77169,7 +77158,7 @@ junior status	0
 junior varsity	0
 junior welterweight	0
 junior-grade	0
-juniper	315
+juniper	315	1
 juniper berries	0
 juniper berry	0
 juniper bush	0
@@ -80464,7 +80453,6 @@ law of diminishing returns	0
 law of effect	0
 law of equal areas	0
 law of equivalent proportions	0
-law of excluded middle	0
 law of gravitation	0
 law of identity	0
 law of independent assortment	0
@@ -81695,7 +81683,7 @@ levorotatory	0
 levulose	0
 levy	385	1	levied
 levy en masse	0
-lewd	319	1
+lewd	319
 lewdly	155
 lewdness	211
 Lewis	448
@@ -82215,7 +82203,7 @@ likening	242
 likewise	404	1
 liking	399	1
 likuta	0		makuta
-lilac	311
+lilac	311	1
 lilac-blue	0
 lilac-colored	0
 lilac-pink	0
@@ -85547,7 +85535,7 @@ mahjong	263	1
 Mahler	282
 mahlstick	0
 mahoe	0
-mahogany	329	1
+mahogany	329
 mahogany family	0
 mahogany tree	0
 mahogany-red	0
@@ -87813,7 +87801,6 @@ mayhap	186
 mayhaw	0
 mayhem	345	1
 mayidism	0
-mayn't	0
 mayo	372	1
 mayonnaise	324	1
 mayor	462	1
@@ -88116,7 +88103,7 @@ mediator	329	1
 mediatorial	101
 mediatory	0
 mediatrix	138
-medic	342
+medic	342	1
 Medicago	179
 Medicago arborea	0
 Medicago echinus	0
@@ -89777,7 +89764,7 @@ midfield	362	1
 midforenoon	0
 Midgard	212
 midge	276	1
-midget	327	1
+midget	327
 midgrass	0
 MIDI	338
 Midi	338
@@ -90411,7 +90398,7 @@ minster	295	1
 minstrel	279	1
 minstrel show	0
 minstrelsy	191
-mint	392	1
+mint	392
 mint candy	0
 mint family	0
 mint geranium	0
@@ -92714,7 +92701,7 @@ Mukalla	158
 mukataa	0
 Mukden	196
 mulatto	257	1	mulattoes
-mulberry	315
+mulberry	315	1
 mulberry family	0
 mulberry fig	0
 mulberry liqueur	0
@@ -92865,7 +92852,6 @@ multivariate analysis	0
 multiversity	167
 multivitamin	246
 multivitamin pill	0
-multiword	108
 Mulwi	0
 Mulwi language	0
 mum	441	1
@@ -93269,7 +93255,7 @@ Mustagh	0
 Mustagh Range	0
 mustang	358	1
 mustang mint	0
-mustard	369
+mustard	369	1
 mustard agent	0
 mustard family	0
 mustard gas	0
@@ -93599,7 +93585,7 @@ myrtaceous tree	0
 Myrtales	0
 Myrtillocactus	0
 Myrtillocactus geometrizans	0
-myrtle	334	1
+myrtle	334
 myrtle beech	0
 myrtle bird	0
 myrtle family	0
@@ -95047,7 +95033,7 @@ nett	241
 netted	308	1
 netted melon	0
 netting	324	1
-nettle	271
+nettle	271	1
 nettle family	0
 nettle rash	0
 nettle tree	0
@@ -96599,7 +96585,6 @@ noon	411	1
 noona	243
 Noonan's syndrome	0
 noonday	215
-noone	308
 noontide	130
 noose	298	1
 noosphere	141
@@ -98112,7 +98097,7 @@ offender	370	1
 offending	343	1
 offense	426	1
 offenseless	0
-offensive	446	1
+offensive	446
 offensive activity	0
 offensively	297
 offensiveness	190
@@ -98166,7 +98151,6 @@ offline	374	1
 offload	276	1
 offprint	128
 offsaddle	0
-offseason	343	1
 offset	399	1	offsetting
 offset lithography	0
 offset press	0
@@ -100529,7 +100513,6 @@ Ouachita River	0
 oubliette	164
 ought	435	1
 oughta	255	1
-oughtn't	0
 ouguiya	0
 Ouija	274
 Ouija board	0
@@ -100725,7 +100708,7 @@ output program	0
 output routine	0
 output signal	0
 output-to-input ratio	0
-outrage	384	1
+outrage	384
 outraged	357	1
 outrageous	377
 outrageously	280
@@ -102248,7 +102231,7 @@ Pansa	149
 pansexual	232
 pansinusitis	0
 panspermia	159
-pansy	277
+pansy	277	1
 pansy orchid	0
 pansy violet	0
 pant	318	1
@@ -102264,7 +102247,7 @@ pantheism	214
 pantheist	175
 pantheistic	184
 pantheon	322	1
-panther	365
+panther	365	1
 panther cat	0
 panther lily	0
 Panthera	197
@@ -103951,7 +103934,6 @@ pedwood	0
 pee	396	1
 Pee Dee	0
 Pee Dee River	0
-pee pee	0
 pee-pee	0
 peeing	324	1
 peek	370	1
@@ -104229,7 +104211,7 @@ Pennsylvania	440
 Pennsylvania Dutch	0
 Pennsylvanian	238
 Pennsylvanian period	0
-penny	407		pence
+penny	407	1	pence
 penny ante	0
 penny ante poker	0
 penny arcade	0
@@ -104902,7 +104884,7 @@ Persian violet	0
 Persian walnut	0
 persicot	0
 persiflage	115
-persimmon	254
+persimmon	254	1
 persimmon tree	0
 persist	353	1
 persist in	0
@@ -106531,7 +106513,7 @@ pigwash	0
 pigweed	140
 PIJ	159
 pika	257	1
-pike	368	1
+pike	368
 pike perch	0
 Pike's Peak	0
 pike-perch	0
@@ -114900,7 +114882,7 @@ ranch hand	0
 ranch house	0
 rancher	303	1
 ranching	271	1
-rancid	280	1
+rancid	280
 rancidity	140
 rancidness	0
 rancor	251	1
@@ -115276,7 +115258,7 @@ ravel	271		ravelled ravelling
 ravel out	0
 raveling	142
 ravelling	0
-raven	379	1
+raven	379
 ravenala	0
 Ravenala madagascariensis	0
 ravening	182
@@ -120106,7 +120088,7 @@ rosaceous	0
 Rosales	244
 Rosario	309
 rosary	316	1
-rose	482
+rose	482	1
 rose acacia	0
 rose apple	0
 rose bay	0
@@ -120211,7 +120193,7 @@ rosy boa	0
 rosy-cheeked	0
 rosy-colored	0
 rosy-purple	0
-rot	370		rotted rotting
+rot	370	1	rotted rotting
 rot-resistant	0
 Rota	270
 rota	270
@@ -123178,7 +123160,6 @@ Schmidt	373
 Schmidt camera	0
 Schmidt telescope	0
 schmo	180		schmoes
-schmoe	138
 schmoose	0
 schmooze	196
 schmoozer	0
@@ -125118,7 +125099,6 @@ semitransparent	161
 semitropic	0
 semitropical	116
 semitropics	0
-semitruck	113
 semivowel	124
 semiweekly	117
 Semnopithecus entellus	0
@@ -126702,7 +126682,7 @@ shock-headed	0
 shockable	120
 shocked	427	1
 shocker	314	1
-shocking	410	1
+shocking	410
 shockingly	310	1
 Shockley	225
 shockproof	187
@@ -128865,7 +128845,7 @@ slaying	326	1
 SLE	258
 sleaze	265
 sleaziness	113
-sleazy	304	1	sleazier sleaziest
+sleazy	304		sleazier sleaziest
 sled	323	1	sledding
 sled dog	0
 sledder	0
@@ -129110,7 +129090,7 @@ slop chest	0
 slop jar	0
 slop pail	0
 slop-seller	0
-slope	390	1
+slope	390
 sloped	276	1
 sloping	308	1
 sloping trough	0
@@ -129657,7 +129637,7 @@ Snellen test	0
 snick	171
 snicker	248
 snickersnee	0
-snide	259	1
+snide	259
 snidely	183
 sniff	344	1
 sniff out	0
@@ -131148,7 +131128,7 @@ spaciousness	199
 spackle	179
 spackling compound	0
 spacy	169
-spade	333	1
+spade	333
 spade bit	0
 spade casino	0
 spade-like	0
@@ -131309,7 +131289,7 @@ spasmodically	169
 spasmolysis	0
 spasmolytic	0
 Spassky	204
-spastic	267	1
+spastic	267
 spastic abasia	0
 spastic bladder	0
 spastic colon	0
@@ -136215,7 +136195,7 @@ sundries	215
 sundrops	0
 sundry	276	1
 sunfish	235		sunfishes
-sunflower	336
+sunflower	336	1
 sunflower oil	0
 sunflower seed	0
 Sunflower State	0
@@ -137231,7 +137211,7 @@ swimwear	301	1
 Swinburne	255
 swindle	267	1
 swindler	237
-swine	346	1
+swine	346
 swine flu	0
 swine influenza	0
 swineherd	157
@@ -140313,7 +140293,6 @@ theme park	0
 theme song	0
 Themis	216
 Themistocles	207
-themself	260	1
 themselves	516	1
 then	607	1
 then again	0
@@ -141819,7 +141798,7 @@ tissue layer	0
 tissue paper	0
 tissue plasminogen activator	0
 tissue typing	0
-tit	348	1
+tit	348
 tit for tat	0
 tit-tat-toe	0
 Titan	369
@@ -144666,7 +144645,7 @@ tuition fee	0
 tularaemia	0
 tularemia	179
 Tule tree	0
-tulip	318	1
+tulip	318
 tulip bed	0
 tulip gentian	0
 tulip orchid	0
@@ -144728,7 +144707,7 @@ tumultuously	136
 tumultuousness	0
 tumulus	197
 tun	297	1
-tuna	364	1
+tuna	364
 tuna fish	0
 tuna fish salad	0
 tuna oil	0
@@ -145101,7 +145080,7 @@ twaddle	213
 twaddler	0
 twain	339	1
 twang	256	1
-twat	329
+twat	329	1
 twayblade	0
 tweak	327	1
 twee	250	1
@@ -147286,7 +147265,7 @@ unkempt	264	1
 unkemptness	0
 unkept	172
 unkeyed	0
-unkind	299	1
+unkind	299
 unkind person	0
 unkindled	0
 unkindly	199
@@ -150452,7 +150431,6 @@ videocassette recorder	0
 videocracy	0
 videodisc	143
 videodisk	0
-videogame	293	1
 videotape	308	1
 Vidua	110
 vie	335	1	vying
@@ -150628,7 +150606,7 @@ Vinylite	0
 Viocin	0
 viol	228
 Viola	354
-viola	354
+viola	354	1
 Viola arvensis	0
 Viola blanda	0
 Viola canadensis	0
@@ -151182,7 +151160,7 @@ volcano	376	1	volcanoes
 Volcano Islands	0
 volcanology	191
 volcel	0
-vole	264
+vole	264	1
 Volga	276
 Volga River	0
 Volgaic	0
@@ -151364,14 +151342,14 @@ vulcanized	207
 vulcanized fiber	0
 vulcanizer	0
 vulcanology	0
-vulgar	353	1
+vulgar	353
 Vulgar Latin	0
 vulgarian	150
 vulgarisation	0
 vulgarise	0
 vulgariser	0
 vulgarism	105
-vulgarity	265	1
+vulgarity	265
 vulgarization	107
 vulgarize	0
 vulgarizer	0
@@ -151909,7 +151887,6 @@ wartwort	0
 warty	208
 Warwick	352
 wary	357	1	warier wariest
-was	682	1
 wasabi	277	1
 wash	446	1
 wash away	0
@@ -151962,7 +151939,6 @@ washup	105
 washwoman	0
 washy	261	1	washier washiest
 Waslaw Nijinsky	0
-wasn't	0
 WASP	335
 wasp	335
 wasp waist	0
@@ -152851,9 +152827,6 @@ wend	212
 wendigo	215
 wendy house	0
 Werdnig-Hoffman disease	0
-were	634	1
-weren	221
-weren't	0
 werewolf	333	1	werewolves
 Werfel	183
 Werlhof's disease	0
@@ -153909,7 +153882,7 @@ wildcat well	0
 wildcatter	128
 Wilde	343
 wilde dagga	0
-wildebeest	252	1
+wildebeest	252
 Wilder	342
 Wilderness	395
 wilderness	395	1
@@ -154735,7 +154708,6 @@ women's liberationist	0
 women's rightist	0
 won	520	1
 won ton	0
-won't	0
 won-lost record	0
 wonder	493	1
 wonder bean	0
@@ -156503,7 +156475,7 @@ zinc vitriol	0
 zinc white	0
 Zinfandel	217
 zinfandel	217
-zing	278	1
+zing	278
 zinger	240
 Zingiber	142
 Zingiber officinale	0
