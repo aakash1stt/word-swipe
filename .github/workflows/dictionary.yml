@@ -16,8 +16,8 @@ jobs:
           git clone -q --depth 1 https://github.com/globalwordnet/english-wordnet /tmp/wn
           git clone -q --depth 1 https://github.com/open-dict-data/ipa-dict /tmp/ipa
           curl -fsSL --retry 3 -o /tmp/simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz || echo "::warning::Wiktionary not available this month"
-      - run: python pipeline/build.py /tmp/wn /tmp/ipa /tmp/simple.jsonl.gz
-        env: { CHECK_USAGE: '1' }
+          curl -fsSL --retry 3 -A 'word-swipe (github.com/aakash1stt/word-swipe)' -o /tmp/wiki.bz2 https://dumps.wikimedia.org/simplewiki/latest/simplewiki-latest-pages-articles.xml.bz2 || echo "::warning::Wikipedia text not available this month"
+      - run: python pipeline/build.py /tmp/wn /tmp/ipa /tmp/simple.jsonl.gz /tmp/wiki.bz2
       - name: Save
         run: |
           git config user.name "github-actions[bot]"

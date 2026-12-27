@@ -1,8 +1,8 @@
 """Word factory: builds dict/ from open data. No AI involved.
 
-Usage: python pipeline/build.py <english-wordnet dir> <ipa-dict dir> [simplewiktionary.jsonl.gz]
+Usage: python pipeline/build.py <english-wordnet dir> <ipa-dict dir> [simplewiktionary.jsonl.gz] [simplewiki.xml.bz2]
 """
-import glob, gzip, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import bz2, collections, glob, gzip, json, os, re, sys, time
 import yaml
 from wordfreq import zipf_frequency
 
@@ -152,38 +152,24 @@ def is_common(w, d, words, z):
     return True
 
 
-def usage_promote(words, z):
-    """New words are too young for the frequency list, so count Wikipedia hits for them and
-    compare with words that sit right at the 'common' line. Results are remembered."""
+def usage_promote(words, z, dump):
+    """New words are too young for the frequency list, so count in how many places they appear in this
+    month's Simple English Wikipedia, and compare with words that sit right at the 'common' line."""
     path = f'{HERE}/usage.json'
-    memo = json.load(open(path)) if os.path.exists(path) else {}
-    if not os.environ.get('CHECK_USAGE'):
-        return memo
-    def hits(w):
-        q = urllib.parse.urlencode({'action': 'query', 'list': 'search', 'srsearch': f'"{w}"', 'srlimit': 1,
-                                    'srnamespace': 0, 'format': 'json'})
-        r = urllib.request.Request('https://en.wikipedia.org/w/api.php?' + q,
-                                   headers={'User-Agent': 'word-swipe/1.0 (github.com/aakash1stt/word-swipe)'})
-        for wait in (1, 15, 45, 90):
-            time.sleep(wait)
-            try:
-                return json.load(urllib.request.urlopen(r, timeout=20))['query']['searchinfo']['totalhits']
-            except urllib.error.HTTPError as e:
-                if e.code != 429:
-                    raise
-        raise RuntimeError('Wikipedia is rate limiting')
-    try:
-        edge = sorted(w for w in words if 2.5 <= z[w] < 2.55 and words[w]['c'] and w.isalpha() and w.islower())[::20][:25]
-        line = sorted(hits(w) for w in edge)[len(edge) // 2]
-        todo = [w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w) and w not in memo
-                and (words[w].get('wk') or w in NEW)][:300]
-        for w in todo:
-            memo[w] = hits(w) >= line
-        print('usage line', line, 'checked', len(todo))
-    except Exception as e:
-        print('usage check stopped early:', e)
-    json.dump(memo, open(path, 'w'), indent=0, sort_keys=True)
-    return memo
+    if not dump or not os.path.exists(dump):
+        return json.load(open(path)) if os.path.exists(path) else {}
+    edge = {w for w in words if COMMON <= z[w] < COMMON + .1 and words[w]['c'] and re.fullmatch('[a-z]{3,}', w)}
+    todo = {w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w)}
+    want, seen = edge | todo, collections.Counter()
+    token = re.compile(r'(?<![\w-])[a-z]{3,}(?![\w-])')
+    with bz2.open(dump, 'rt', encoding='utf8', errors='ignore') as f:
+        for line in f:
+            seen.update(want.intersection(token.findall(line)))
+    line = max(3, sorted(seen[w] for w in edge)[len(edge) // 2])
+    good = {w: seen[w] for w in sorted(todo) if seen[w] >= line}
+    json.dump(good, open(path, 'w'), indent=0)
+    print('usage line', line, 'promoted', len(good), list(good)[:40])
+    return good
 
 
 NEW = set()
@@ -199,12 +185,12 @@ def main():
         if len(words) < len(old) * .9:
             sys.exit(f'refusing to shrink dictionary {len(old)} -> {len(words)}')
     z = {w: zipf_frequency(w, 'en') if w.isalpha() else 0 for w in words}
-    promoted = usage_promote(words, z)
+    promoted = usage_promote(words, z, a[3] if len(a) > 3 else None)
     os.makedirs(OUT, exist_ok=True)
     shards, lines, pool, ex = [{} for _ in range(SHARDS)], [], 0, 0
     for w in sorted(words, key=lambda w: (w.lower(), w)):
         d = words[w]
-        common = is_common(w, d, words, z[w]) or bool(promoted.get(w))
+        common = is_common(w, d, words, z[w]) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
         pool += common
         ex += common and bool(d['m'][0][2])
         lines.append('\t'.join([w, str(round(z[w] * 100)), '1' if common else '', ' '.join(d.get('f', []))]).rstrip('\t'))
