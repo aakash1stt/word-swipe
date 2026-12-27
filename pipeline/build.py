@@ -88,7 +88,7 @@ def build(wn, ipa_dir, wiki):
         meanings = [s for _, g in groups for s in g]
         if not meanings:
             continue
-        w = {'m': meanings[:14], 'c': sum(g[0] for g in groups)}
+        w = {'m': meanings, 'c': sum(g[0] for g in groups)}
         p = clean_ipa(pron) if pron else ipa.get(lemma) or ipa.get(lemma.lower())
         if p:
             w['p'] = p
@@ -223,7 +223,7 @@ def add_wiktionary(words, path, ipa):
             if first and p == 'noun' and old and not first[0][1].startswith(('a ', 'an ', 'the ', 'any ', 'some')) and first[0][1].split()[0].endswith('ing'):
                 first = []
             merged += first + old + [m for m in extra if m not in first]
-        d['m'] = merged[:16]
+        d['m'] = merged
         if 'p' not in d and (sound.get(w) or ipa.get(w)):
             d['p'] = clean_ipa(sound.get(w) or ipa.get(w))
     print('Wiktionary: words', len(found), 'of which new', new)
@@ -295,9 +295,10 @@ def main():
         ranker = Ranker(a[4], a[5], {w for w in words if w.islower()})
     ranked = 0
     shards, lines, pool, ex, many = [{} for _ in range(SHARDS)], [], 0, 0, 0
+    bent = {f for w, d in words.items() for f in d.get('f', []) if f != w}      # sent, went: forms, not words to learn
     for w in sorted(words, key=lambda w: (w.lower(), w)):
         d = words[w]
-        common = is_common(w, d, words, z[w]) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
+        common = is_common(w, d, words, z[w]) and not (w in bent and d['c'] < 3) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
         pool += common
         lines.append('\t'.join([w, str(round(z[w] * 100)), '1' if common else '', ' '.join(d.get('f', []))]).rstrip('\t'))
         better = ranker.merge(w, [list(m) for m in d['m']]) if ranker and w.islower() else None
@@ -305,12 +306,13 @@ def main():
             ranked += 1
             d['m'], picks = better
             ex += common and bool(d['m'][picks[0]][2])
+        if not better:
+            d['m'] = [m for p in dict.fromkeys(m[0] for m in d['m']) for m in [x for x in d['m'] if x[0] == p][:8]][:24]
+            picks = card_picks(d['m'])
+            ex += common and bool(d['m'][0][2])
         out = {'m': [m[:4] for m in d['m']]}
         if 'p' in d:
             out['p'] = d['p']
-        if not better:
-            picks = card_picks(d['m'])
-            ex += common and bool(d['m'][0][2])
         if len(picks) > 1:
             out['k'] = picks
             many += common

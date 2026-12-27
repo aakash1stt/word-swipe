@@ -27,16 +27,19 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
 .ipa{display:inline-flex;align-items:center;gap:8px;margin:18px 0 30px;padding:9px 18px 9px 14px;border-radius:24px;background:var(--shine);font-size:17px;min-height:42px}
 .ipa svg{width:22px;height:22px}
 .card .def{font:400 21px/1.42 Noto,serif;max-width:30em}
-/* second and third meanings: same card, quieter */
-.also{display:grid;gap:14px;margin-top:22px;width:100%;justify-items:center}
-.also::before{content:"";width:36px;height:2px;border-radius:1px;background:currentColor;opacity:.22;margin-bottom:4px}
-.also p{font:400 17px/1.42 Noto,serif;max-width:32em;opacity:.86}
+.senses{width:100%;display:flex;flex-direction:column;align-items:center}
+.sense{width:100%;display:flex;flex-direction:column;align-items:center}
+.sense+.sense::before{content:"";width:36px;height:2px;border-radius:1px;background:currentColor;opacity:.22;margin:20px 0}
+.sense.same::before{display:none}.sense.same{margin-top:12px}
+.many .def{font-size:19px}.many .eg{font-size:16px;margin-top:10px}.many .ipa{margin-bottom:24px}.sense .eg{max-width:32em}
+#quiz .sense .def{margin-top:0}#quiz .senses{margin-top:24px}
 ::highlight(held){background-color:var(--ink);color:var(--sand)}
 #peek{position:fixed;z-index:8;width:min(340px,calc(100vw - 32px));padding:14px 10px 16px 20px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 8px 30px #0005,0 0 0 1px var(--line);animation:pop .16s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 #peek div{display:flex;align-items:center}#peek b{flex:1;font:700 22px/1.2 Noto,serif;overflow-wrap:anywhere}
 #peek button{width:44px;height:44px;display:grid;place-items:center;flex:none}
-#peek p{font-size:16px;line-height:1.42;padding-right:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#peek p+p{margin-top:8px}
+#peek p{font-size:16px;line-height:1.42;padding-right:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pos{font-style:italic;opacity:.62}
 .eg{font:italic 400 17px/1.5 Noto,serif;margin-top:22px;max-width:32em;opacity:.8}
 .eg b{font-weight:700}
@@ -100,7 +103,7 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
  body{flex-direction:row}
  #nav{order:0;flex-direction:column;width:84px;height:auto;justify-content:center;gap:12px}#nav button{flex:none;height:64px}
  main{flex:1.1}
- .card{border-radius:28px;inset:12px 0;padding:32px 40px 140px}.card h1{font-size:clamp(44px,6vw,64px)}.card .def{font-size:24px}.also p{font-size:19px}.eg{font-size:19px}
+ .card{border-radius:28px;inset:12px 0;padding:32px 40px 140px}.card h1{font-size:clamp(44px,6vw,64px)}.card .def{font-size:24px}.many .def{font-size:21px}.eg{font-size:19px}
  #actions{bottom:44px}
  #detail{position:static;flex:1;height:auto;min-width:0;transform:none!important;border-radius:28px;margin:12px;transition:none}#grip,#scrim{display:none}#entry{padding:32px 32px 48px}
  #quiz .face,#quiz .ans,#quiz .top{width:min(680px,92%);align-self:center;margin-left:0;margin-right:0}

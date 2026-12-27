@@ -95,31 +95,38 @@ function card(i) {
   if (cards.has(i)) return cards.get(i);
   const w = trail[i], el = document.createElement('article');
   el.className = 'card'; el.style.background = `var(--${COLORS[i % COLORS.length]})`;
-  el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><p class="def"></p><div class="gap"></div><div class="also" hidden></div>`;
+  el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><div class="senses"></div>`;
   if (w.length > 11) el.firstChild.style.fontSize = Math.max(26, 44 * 11 / w.length) + 'px';
   el.querySelector('.ipa').onclick = e => { e.stopPropagation(); say(w); };
   cards.set(i, el);
   el.ready = entry(w).then(d => {
-    const m = d.m[0], g = kept(w, d); el.data = d;
+    const g = kept(w, d); el.data = d;
     el.querySelector('.ipa span').innerHTML = ipa(d.p || g?.ipa);
-    el.querySelector('.def').innerHTML = `<span class="pos">${m[0]}</span> ${esc(m[1])}`;
-    const x = m[2][0] || g?.example;
-    if (x) el.querySelector('.gap').innerHTML = eg(x, w); else el.need = true;
-    const more = (d.k || [0]).slice(1).map(k => d.m[k]); let pos = m[0];
-    if (more.length) {
-      el.querySelector('.also').innerHTML = more.map(([p, t]) => { const tag = p === pos ? '' : `<span class="pos">${p}</span> `; pos = p; return `<p>${tag}${esc(t)}</p>`; }).join('');
-      el.querySelector('.also').hidden = false;
-    }
+    el.querySelector('.senses').innerHTML = blocks(d, w, g);
+    el.classList.toggle('many', (d.k || [0]).length > 1);
+    el.need = !(d.m[0][2][0] || g);
     fit(el);
   });
   return el;
 }
-/* Small screen or long text: drop the last extra meaning until the word has room to breathe. */
+/* One block per word type, all the same size: noun, verb... each with its own meaning and example. */
+function blocks(d, w, g) {
+  let pos = null;
+  return (d.k || [0]).map((k, i) => {
+    const [p, t, ex] = d.m[k], same = p === pos; pos = p;
+    const x = i ? ex[0] : ex[0] || g?.example;
+    return `<div class="sense${same ? ' same' : ''}"><p class="def">${same ? '' : `<span class="pos">${p}</span> `}${esc(t)}</p>` +
+      (i ? (x && !same ? eg(x, w) : '') : `<div class="gap">${x ? eg(x, w) : ''}</div>`) + '</div>';
+  }).join('');
+}
+/* Small screen or long text: first drop second meanings of a type, then extra examples, then the last type. */
 function fit(el) {
   if (!el.isConnected) return;
-  const box = el.querySelector('.also');
-  while (box.lastElementChild && el.firstChild.offsetTop < 20) box.lastElementChild.remove();
-  if (!box.children.length) box.hidden = true;
+  const last = q => [...el.querySelectorAll(q)].pop();
+  while (el.firstChild.offsetTop < 24) {
+    const x = last('.sense.same') || last('.sense:not(:first-child) .eg') || (el.querySelector('.sense + .sense') && last('.eg')) || last('.sense:not(:first-child)');
+    if (!x) break; x.remove();
+  }
 }
 function place(dy = 0, ms = 0) {
   const h = $('#feed').clientHeight, keep = new Set();
@@ -228,7 +235,7 @@ $('#scrim').onclick = e => { if (e.target.down) closeEntry(); e.target.down = fa
 
 /* ---------- hold any word to peek at its meaning ---------- */
 let held = false;
-const READ = '.card .def, .card .eg, .also p, #entry li, #entry .eg, #quiz .def, #quiz .eg';
+const READ = '.card .def, .card .eg, #entry li, #entry .eg, #quiz .def, #quiz .eg';
 function wordAt(x, y) {
   const r = document.caretRangeFromPoint?.(x, y), n = r?.startContainer;
   if (!n || n.nodeType !== 3) return null;
@@ -248,10 +255,11 @@ function meant(text) {
   if (own && !(b[0] && zipf[known.get(b[0])] > zipf[known.get(own)] + 60)) return own;
   return b[0] || own || q.split('-').find(x => x.length > 2 && known.has(x)) || null;
 }
+const perType = d => (d.k || [0]).map(k => d.m[k]).filter((m, i, a) => a.findIndex(x => x[0] === m[0]) === i);
 async function peek(hit) {
   const w = meant(hit.text), d = w && await entry(w); if (!d) return unpeek();
   const p = $('#peek'), on = () => icon(S.saved[w] ? 'mark-fill' : 'mark');
-  p.innerHTML = `<div><b>${esc(w)}</b><button aria-label="Listen">${icon('sound')}</button><button aria-label="Save">${on()}</button></div><p><span class="pos">${d.m[0][0]}</span> ${esc(d.m[0][1])}</p>`;
+  p.innerHTML = `<div><b>${esc(w)}</b><button aria-label="Listen">${icon('sound')}</button><button aria-label="Save">${on()}</button></div>${perType(d).map(m => `<p><span class="pos">${m[0]}</span> ${esc(m[1])}</p>`).join('')}`;
   const [a, s] = p.querySelectorAll('button');
   a.onclick = e => { e.stopPropagation(); say(w); };
   s.onclick = e => { e.stopPropagation(); toggleSave(w); s.innerHTML = on(); };
@@ -354,13 +362,13 @@ function startQuiz() { quiz = { q: dueWords().slice(0, 20), n: 0 }; quiz.total =
 function endQuiz() { quiz = null; $('#quiz').hidden = true; paint(); }
 async function ask() {
   const w = quiz.q[0]; if (!w) return endQuiz();
-  const d = await entry(w), m = d.m[0], x = m[2][0] || kept(w, d)?.example;
+  const d = await entry(w);
   $('#quiz').innerHTML = `<div class="top"><button aria-label="Close">${icon('close')}</button><div class="track"><i style="width:${quiz.n / quiz.total * 100}%"></i></div></div>
     <div class="face"><h1>${esc(w)}</h1><div class="hint">${icon('cards')}</div></div><div class="ans"></div>`;
   $('#quiz .top button').onclick = endQuiz;
   $('#quiz .face').onclick = () => {
     if ($('#quiz .def')) return say(w);
-    $('#quiz .hint').outerHTML = `<p class="def fade"><span class="pos">${m[0]}</span> ${esc(m[1])}</p>${x ? eg(x, w) : ''}`;
+    $('#quiz .hint').outerHTML = `<div class="senses fade">${blocks(d, w, kept(w, d))}</div>`;
     $('#quiz .ans').innerHTML = `<button aria-label="Forgot">${icon('close')}</button><button aria-label="Remembered">${icon('check')}</button>`;
     const [no, yes] = $('#quiz .ans').children, s = S.saved[w];
     no.onclick = () => { s.box = 0; s.due = Date.now() + DAY; store('saved'); quiz.q.push(quiz.q.shift()); ask(); };
@@ -398,5 +406,5 @@ window.onBack = () => {
   else if (document.body.dataset.tab !== 'random') go('random'); else return false;
   return true;
 };
-addEventListener('resize', () => { if (at >= 0) place(); });
+addEventListener('resize', () => { if (at >= 0) { place(); cards.forEach(fit); } });
 loadIndex().then(() => { drag(); at = 0; card(0); go('random'); show(0); });

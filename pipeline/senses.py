@@ -4,14 +4,15 @@
   3. Company: how close a meaning is to the words this word is normally used with (word vectors).
   4. Agreement: whether WordNet and Simple English Wiktionary also put that meaning near the top.
 """
-import collections, functools, gzip, json, re
+import collections, functools, gzip, json, os, re
 import numpy as np
 from spacy.strings import StringStore
 from spacy.vectors import Vectors
 from wordfreq import word_frequency, zipf_frequency
 
 DEAD = {'obsolete', 'archaic', 'dated', 'rare', 'misspelling', 'nonstandard', 'dialectal', 'regional', 'uncommon',
-        'proscribed', 'Scotland', 'Northern-England', 'Early-Modern', 'poetic', 'ellipsis', 'abbreviation', 'initialism', 'acronym', 'clipping'}
+        'proscribed', 'Scotland', 'Northern-England', 'Early-Modern', 'poetic', 'ellipsis', 'abbreviation', 'initialism', 'acronym', 'clipping',
+        'South-Africa', 'Philippines', 'Ireland', 'Australia', 'New-Zealand', 'Nigeria', 'Singapore', 'Jamaica', 'Wales', 'Hong-Kong', 'Malaysia'}
 RUDE = {'vulgar', 'offensive', 'derogatory', 'slur', 'ethnic'}
 ALT = {'alt-of', 'form-of', 'alternative', 'misspelling'}
 POINTER = re.compile(r"(alternative|obsolete|archaic|misspelling|plural|synonym of|present participle|simple past|past participle|"
@@ -28,6 +29,8 @@ STOP = set('a an the of or and to in on for with that which who is are be by as 
 class Ranker:
     def __init__(self, wikt, vectors, known):
         self.known = known
+        self.leads = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leads.json')))
+        self.weights = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weights.json')))
         self.W = collections.defaultdict(list)
         for line in gzip.open(wikt, 'rt', encoding='utf8'):
             e = json.loads(line)
@@ -78,7 +81,7 @@ class Ranker:
                     continue
                 g, t = s['g'][-1].strip(), set(s['t'])
                 if t & ALT or POINTER.match(g):
-                    if s['a'] and s['a'][0] and s['a'][0] != w and t & {'alternative', 'alt-of'} and 'misspelling' not in t:
+                    if s['a'] and s['a'][0] and s['a'][0] != w and t & {'alternative', 'alt-of'} and not t & DEAD and 'spelling' in g.lower():
                         alts[s['a'][0]] += 1
                     continue
                 full = ' '.join(s['g'])
@@ -115,21 +118,23 @@ class Ranker:
         for m in old:
             if len(m) < 6:
                 m.append(self.emb(m[1], w, m[3]))
-        top_pos = old[0][0] if old else None
-        voted = {(s['pos'], s['ei']) for s in ss if s['tr']}      # big words keep translations on a page we do not have
-        for key in dict.fromkeys((s['pos'], s['ei']) for s in ss):
-            if key not in voted and key[0] == top_pos:
-                first = next((s for s in ss if (s['pos'], s['ei']) == key and not s['t'] & DEAD), None)
-                if first:
-                    first['tr'] = 20
-        most = max([s['tr'] for s in ss] or [0])
+        voted = {s['ei'] for s in ss if s['tr']}         # big words keep some translations on a page we do not have
+        best = max([s['tr'] for s in ss] or [0])
+        learner, wordnet = [m for m in old if m[4] == -1], [m for m in old if m[4] != -1]
         for s in ss:
-            x = self.emb(s['g'], w, s['y'])
-            agree = max([float(x @ m[5]) * (1 - .08 * i) for i, m in enumerate(old)] or [0])
-            s['sc'] = (np.log2(1 + s['tr']) / 7 + 1.4 * (float(x @ v) if v is not None else 0) + agree - .05 * min(s['i'], 8) - .03 * s['ei']
-                       - .35 * bool(s['o'] and s['tr'] <= 30) - .9 * bool(s['t'] & DEAD) - .2 * bool(s['t'] & RUDE) - .1 * ('slang' in s['t']) - .15 * ('historical' in s['t'])
-                       - (.1 if s['tr'] == most else .3) * bool(re.search(r'\b' + re.escape(w[:max(4, len(w) - 3)]), s['g'], re.I))
-                       - .8 * (len(s['g'].split()) < 2) - .2 * (len(s['g'].split()) == 2) + .2 * (s['pos'] == top_pos))
+            x, t = self.emb(s['g'], w, s['y']), s['t']
+            near = lambda ms: max([float(x @ m[5]) for m in ms] or [0])
+            f = {'share': s['tr'] / best if best else 0, 'logtr': np.log2(1 + s['tr']) / 7, 'company': float(x @ v) if v is not None else 0,
+                 'agree': near(wordnet), 'learner1': near(learner[:1]), 'learner': near(learner),
+                 'pos_in_entry': min(s['i'], 8) / 8, 'entry': min(s['ei'], 4) / 4, 'dead': bool(t & DEAD), 'topic': bool(s['o']),
+                 'circular': bool(re.search(r'\b' + re.escape(w[:max(4, len(w) - 3)]), s['g'], re.I)), 'slang': 'slang' in t or 'informal' in t,
+                 'rude': bool(t & RUDE), 'oneword': len(s['g'].split()) < 3, 'hist': 'historical' in t,
+                 'imputed': s['ei'] not in voted and bool(voted), 'fewx': not s['x'], 'fig': bool(t & {'figuratively', 'broadly'})}
+            s['sc'] = sum(k * f[n] for n, k in self.weights['inside'].items())
+            hint = self.leads.get(f"{w}|{s['pos']}")
+            if hint and re.search(r'\b' + hint, s['g'], re.I):
+                s['sc'] += 20
+            s['across'] = sum(k * f[n] for n, k in self.weights['across'].items())
         return sorted(ss, key=lambda s: -s['sc'])
 
     def trim(self, g):
@@ -167,39 +172,68 @@ class Ranker:
         if not live:
             return None
         used, new = set(), []
-        for s in live[:9]:
+        per, few = collections.Counter(), []
+        for s in live:                                  # a fair share for every word type
+            per[s['pos']] += 1
+            if per[s['pos']] <= 7:
+                few.append(s)
+        for s in few:
             text = self.trim(s['g'])
             if len(text) < 3:
                 continue
             x = self.emb(s['g'], w, s['y'])
             twin = max((i for i in range(len(old)) if i not in used and old[i][0] == s['pos']), key=lambda i: float(x @ old[i][5]), default=None)
             sim = float(x @ old[twin][5]) if twin is not None else 0
+            if twin is not None:                        # the two lines must be each other's best match
+                rival = max(float(self.emb(r['g'], w, r['y']) @ old[twin][5]) for r in ss if r['pos'] == s['pos'])
+                if rival > sim + .02:
+                    twin, sim = None, 0
             shared = len(set(self.bow(text, w)) & set(self.bow(old[twin][1], w))) if twin is not None else 0
-            ex, syn = [t for t in s['x'] if 12 < len(t) < 140 and '\n' not in t][:2], [y for y in s['y'] if y and ' ' not in y][:6]
+            ex, syn = [t for t in (re.split(r'\s{3,}|\n', t.strip())[0] for t in s['x']) if 12 < len(t) < 140 and '\n' not in t][:2], [y for y in s['y'] if y and ' ' not in y][:6]
             if twin is not None and (sim > .8 or sim > .62 and shared):
                 used.add(twin)
                 o = old[twin]
-                if 8 < len(o[1]) < 130 and self.plain(o[1]) > self.plain(text) + .15 and not re.search(r'\b(you|sb|sth)\b|' + re.escape(w[:max(4, len(w) - 3)]), o[1], re.I):
+                heavy = max([m[4] for m in old if m[0] == s['pos']] or [0])
+                if 8 < len(o[1]) < 130 and 'used of' not in o[1] and not LEANS.search(o[1]) and (heavy < 5 or o[4] == -1 or o[4] >= .3 * heavy) and self.plain(o[1]) > self.plain(text) + .15 and not re.search(r'\b(you|sb|sth)\b|' + re.escape(w[:max(4, len(w) - 3)]), o[1], re.I):
                     text = o[1]                       # same meaning, simpler words
                 ex, syn = ex or o[2], list(dict.fromkeys(o[3] + syn))[:6]
-            new.append(dict(m=[s['pos'], text, ex, syn], e=x, tr=s['tr'], sc=s['sc'], rude=bool(s['t'] & RUDE), o=s['o']))
+            new.append(dict(m=[s['pos'], text, ex, syn], e=x, tr=s['tr'], sc=s['sc'], across=s['across'], rude=bool(s['t'] & RUDE), o=s['o']))
         if not new:
             return None
-        picks, best = [new[0]], new[0]
-        for fresh in (True, False):
-            for n in new[1:]:
-                if len(picks) == 3 or any(n is p for p in picks) or n['rude'] or len(n['m'][1]) > 110:
-                    continue
-                if (n['m'][0] not in {p['m'][0] for p in picks}) != fresh:
-                    continue
-                if n['tr'] < max(5, .12 * best['tr']) or n['sc'] < best['sc'] - 1.1:
-                    continue
-                if any(float(n['e'] @ p['e']) > .8 + .1 * (n['tr'] > 60) and len(self.roots(n['m'][1]) & self.roots(p['m'][1])) > 1 for p in picks):
-                    continue
-                picks.append(n)
+        # One block per word type that is really in use: noun, verb... each led by its own main meaning.
+        lead = {}
+        for n in new:
+            lead.setdefault(n['m'][0], n)
+        votes = max(n['tr'] for n in new)
+        counted = collections.Counter()
+        for m in old:
+            counted[m[0]] += max(m[4], 0)
+        total, taught = sum(counted.values()), {m[0] for m in old if m[4] == -1}
+        def in_use(p):
+            if total >= 8 and counted[p] >= .1 * total or p in taught:
+                return True
+            return lead[p]['tr'] >= max(5, votes * (.4 if taught or total >= 8 else .2))
+        types = sorted(lead, key=lambda p: -lead[p]['across'] - (.8 * counted[p] / total if total >= 8 else 0) - .4 * (p in taught))
+        types = [types[0]] + [p for p in types[1:] if in_use(p) and not lead[p]['rude'] and len(lead[p]['m'][1]) <= 170][:2]
+        picks = [lead[p] for p in types]
+        best = picks[0]
+        for n in new:                                   # room left: a clearly different second or third meaning
+            if len(picks) == 3:
+                break
+            if any(n is p for p in picks) or n['m'][0] not in types or n['rude'] or len(n['m'][1]) > 110:
+                continue
+            if n['tr'] < max(5, .15 * best['tr']) or n['sc'] < lead[n['m'][0]]['sc'] - 2.2:
+                continue
+            if any(float(n['e'] @ p['e']) > .8 and len(self.roots(n['m'][1]) & self.roots(p['m'][1])) > 1 for p in picks):
+                continue
+            picks.append(n)
+        picks.sort(key=lambda n: types.index(n['m'][0]))
         rest = [m[:4] for i, m in enumerate(old) if i not in used and not any(float(m[5] @ n['e']) > .72 for n in new)]
         body = [n['m'] for n in picks + [n for n in new if not any(n is p for p in picks)]] + rest
+        said = set()                                    # show a synonym once, not under every meaning
+        for m in body:
+            m[3] = [y for y in m[3] if not (y in said or said.add(y))]
         order = list(dict.fromkeys(m[0] for m in body))
-        final = [m for p in order for m in body if m[0] == p][:16]
+        final = [m for p in order for m in [x for x in body if x[0] == p][:8]][:28]
         chosen = [i for i, m in enumerate(final) if any(m is p['m'] for p in picks)]
-        return final, sorted(chosen, key=lambda i: i != final.index(new[0]['m']))
+        return final, chosen

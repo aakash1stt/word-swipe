@@ -1,0 +1,43 @@
+{
+ "_": "learned from words with reliable human usage counts; inside = which meaning within a word type, across = which word type first",
+ "inside": {
+  "share": 0.953,
+  "logtr": 0.14,
+  "company": 2.622,
+  "agree": 4.511,
+  "learner1": 2.2,
+  "learner": 0.909,
+  "pos_in_entry": -1.2,
+  "entry": -0.329,
+  "dead": -2.5,
+  "topic": -0.8,
+  "circular": -0.056,
+  "slang": -0.4,
+  "rude": -0.107,
+  "oneword": -0.293,
+  "hist": -0.119,
+  "imputed": -0.119,
+  "fewx": -0.252,
+  "fig": -0.017
+ },
+ "across": {
+  "share": 1.228,
+  "logtr": 0.049,
+  "company": 2.566,
+  "agree": 4.179,
+  "learner1": 1.73,
+  "learner": 0.775,
+  "pos_in_entry": -0.853,
+  "entry": -1.015,
+  "dead": -2.5,
+  "topic": -0.261,
+  "circular": -0.272,
+  "slang": -0.667,
+  "rude": -0.4,
+  "oneword": -0.342,
+  "hist": -0.143,
+  "imputed": -0.14,
+  "fewx": -0.334,
+  "fig": -0.155
+ }
+}

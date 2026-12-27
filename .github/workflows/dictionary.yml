@@ -15,7 +15,7 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/globalwordnet/english-wordnet /tmp/wn
           git clone -q --depth 1 https://github.com/open-dict-data/ipa-dict /tmp/ipa
-          curl -fsSL --retry 3 -o /tmp/simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz || echo "::warning::Wiktionary not available this month"
+          curl -fsSL --retry 3 -o /tmp/simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz || curl -fsSL -o /tmp/simple.jsonl.gz https://github.com/aakash1stt/word-swipe/releases/download/dictionary/simple.jsonl.gz || echo "::warning::Wiktionary not available this month"
           curl -fsSL --retry 3 -A 'word-swipe (github.com/aakash1stt/word-swipe)' -o /tmp/wiki.bz2 https://dumps.wikimedia.org/simplewiki/latest/simplewiki-latest-pages-articles.xml.bz2 || echo "::warning::Wikipedia text not available this month"
       - uses: actions/cache@v4
         with: { path: /tmp/vocab, key: vectors-lg-3.8 }
@@ -45,3 +45,4 @@ jobs:
           gh release upload dictionary dict.zip --clobber
           gh release upload dictionary dict/version.json --clobber
           gh release upload dictionary /tmp/wikt.jsonl.gz --clobber
+          [ -s /tmp/simple.jsonl.gz ] && cp /tmp/simple.jsonl.gz simple.jsonl.gz && gh release upload dictionary simple.jsonl.gz --clobber
