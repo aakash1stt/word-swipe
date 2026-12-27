@@ -27,6 +27,16 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
 .ipa{display:inline-flex;align-items:center;gap:8px;margin:18px 0 30px;padding:9px 18px 9px 14px;border-radius:24px;background:var(--shine);font-size:17px;min-height:42px}
 .ipa svg{width:22px;height:22px}
 .card .def{font:400 21px/1.42 Noto,serif;max-width:30em}
+/* second and third meanings: same card, quieter */
+.also{display:grid;gap:14px;margin-top:22px;width:100%;justify-items:center}
+.also::before{content:"";width:36px;height:2px;border-radius:1px;background:currentColor;opacity:.22;margin-bottom:4px}
+.also p{font:400 17px/1.42 Noto,serif;max-width:32em;opacity:.86}
+::highlight(held){background-color:var(--ink);color:var(--sand)}
+#peek{position:fixed;z-index:8;width:min(340px,calc(100vw - 32px));padding:14px 10px 16px 20px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 8px 30px #0005,0 0 0 1px var(--line);animation:pop .16s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+#peek div{display:flex;align-items:center}#peek b{flex:1;font:700 22px/1.2 Noto,serif;overflow-wrap:anywhere}
+#peek button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+#peek p{font-size:16px;line-height:1.42;padding-right:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pos{font-style:italic;opacity:.62}
 .eg{font:italic 400 17px/1.5 Noto,serif;margin-top:22px;max-width:32em;opacity:.8}
 .eg b{font-weight:700}
@@ -56,10 +66,12 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
 .tabs svg{width:21px;height:21px}.tabs b{font-weight:500;font-size:15px}.tabs .on{background:var(--teal);color:var(--ink)}
 #review{position:absolute;right:20px;bottom:20px;height:60px;padding:0 24px 0 18px;border-radius:30px;background:var(--ink);color:var(--sand);display:flex;align-items:center;gap:8px;font-size:19px}
 
-#detail{position:fixed;left:0;right:0;bottom:0;height:88%;background:var(--paper);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column;box-shadow:0 0 0 100vh transparent}
-#detail.open{transform:none;box-shadow:0 0 0 100vh #0006}
+#detail{position:fixed;left:0;right:0;bottom:0;height:88%;background:var(--paper);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column}
+#detail.open{transform:none}
+#scrim{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .28s;z-index:4}
+#scrim.open{opacity:1;pointer-events:auto}
 #grip{height:30px;flex:none;display:grid;place-items:center}#grip::after{content:"";width:40px;height:5px;border-radius:3px;background:var(--line)}
-#entry{overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 48px;flex:1;user-select:text;-webkit-user-select:text}
+#entry{overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 48px;flex:1;}
 #entry h2{font:700 34px/1.15 Noto,serif;overflow-wrap:anywhere}
 .head{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
 .head button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--shine);flex:none}
@@ -88,8 +100,8 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
  body{flex-direction:row}
  #nav{order:0;flex-direction:column;width:84px;height:auto;justify-content:center;gap:12px}#nav button{flex:none;height:64px}
  main{flex:1.1}
- .card{border-radius:28px;inset:12px 0;padding:32px 40px 140px}.card h1{font-size:clamp(44px,6vw,64px)}.card .def{font-size:24px}.eg{font-size:19px}
+ .card{border-radius:28px;inset:12px 0;padding:32px 40px 140px}.card h1{font-size:clamp(44px,6vw,64px)}.card .def{font-size:24px}.also p{font-size:19px}.eg{font-size:19px}
  #actions{bottom:44px}
- #detail{position:static;flex:1;height:auto;min-width:0;transform:none;box-shadow:none!important;border-radius:28px;margin:12px;transition:none}#grip{display:none}#entry{padding:32px 32px 48px}
+ #detail{position:static;flex:1;height:auto;min-width:0;transform:none!important;border-radius:28px;margin:12px;transition:none}#grip,#scrim{display:none}#entry{padding:32px 32px 48px}
  #quiz .face,#quiz .ans,#quiz .top{width:min(680px,92%);align-self:center;margin-left:0;margin-right:0}
 }

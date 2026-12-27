@@ -2,7 +2,7 @@
 
 Usage: python pipeline/build.py <english-wordnet dir> <ipa-dict dir> [simplewiktionary.jsonl.gz] [simplewiki.xml.bz2]
 """
-import bz2, collections, glob, gzip, json, os, re, sys, time
+import bz2, collections, glob, gzip, json, math, os, re, sys, time
 import yaml
 from wordfreq import zipf_frequency
 
@@ -81,7 +81,7 @@ def build(wn, ipa_dir, wiki):
                     if stem in x.lower() and len(x.split()) > 2:
                         ex.append(x)
                 others = [m for m in y.get('members', []) if m != lemma][:6]
-                senses.append([POS[pos], y['definition'][0], ex[:2], others])
+                senses.append([POS[pos], y['definition'][0], ex[:2], others, c])
             groups.append((total, senses))
         groups.sort(key=lambda g: -g[0])
         meanings = [s for _, g in groups for s in g]
@@ -100,6 +100,10 @@ def build(wn, ipa_dir, wiki):
             m[1] = fixes.get(m[1], m[1])
     if wiki and os.path.exists(wiki):
         add_wiktionary(words, wiki, ipa)
+    else:
+        for w, d in words.items():
+            groups = dict.fromkeys(m[0] for m in d['m'])
+            d['m'] = [m for p in groups for m in settle_ties(w, [x for x in d['m'] if x[0] == p], set())]
     return words
 
 
@@ -126,6 +130,54 @@ def leads(w, g):
             and not re.search(r'\b(needs? someone|this (page|entry|word))\b', g, re.I))
 
 
+STOP = set('a an the of or and to in on for with that which who is are be by as from at it its your you if one something someone used '
+           'very not being having has have can when this than into other some any'.split())
+
+def bag(text):
+    return {re.sub(r'(ing|ed|es|s|er|ly)$', '', t) for t in re.findall('[a-z]{3,}', text.lower())} - STOP
+
+
+def settle_ties(w, senses, hint):
+    """WordNet has usage counts for only some words. Without them, trust the learner dictionary's first
+    meaning, and push down meanings that are really short for a phrase ('escalator clause')."""
+    if len(senses) < 2:
+        return senses
+    few = sum(m[4] for m in senses) < 8                  # a handful of counts from old books proves nothing
+    def rank(m):
+        level = 0 if few else -int(math.log(m[4] + 1, 3))
+        return (level, -len(bag(m[1] + ' ' + ' '.join(m[3])) & hint), any(x.startswith(w + ' ') for x in m[3]))
+    return sorted(senses, key=rank)
+
+
+def card_picks(ms):
+    """Which meanings to show on the card: the main one, then at most two more that are clearly
+    different and really used. A new part of speech goes before a second shade of the same one."""
+    total = sum(max(m[4], 0) for m in ms)
+    picks, first = [0], ms[0]
+    rest = list(range(1, len(ms)))
+    if first[4] == -1:                                   # its WordNet twin says the same thing in other words
+        twins = [i for i in rest if ms[i][0] == first[0] and ms[i][4] >= 0]
+        if twins:
+            twin = max(twins, key=lambda i: (len(bag(ms[i][1]) & bag(first[1])), -i))
+            rest.remove(twin)
+    seen_pos = {first[0]}
+    def ok(i):
+        m = ms[i]
+        if m[4] == -1 or len(m[1]) > 110 or m[0] == 'name':
+            return False
+        if total >= 8 and m[4] < max(2, total * .12):
+            return False
+        return all(len(bag(m[1]) & bag(ms[j][1])) <= .4 * max(1, min(len(bag(m[1])), len(bag(ms[j][1])))) for j in picks)
+    for want_new in (True, False):
+        for i in rest:
+            if len(picks) == 3:
+                break
+            if i not in picks and (ms[i][0] not in seen_pos) == want_new and ok(i):
+                picks.append(i)
+                seen_pos.add(ms[i][0])
+    return [0] + sorted(picks[1:])
+
+
 def add_wiktionary(words, path, ipa):
     """Simple English Wiktionary is written for learners, so its meanings go first and WordNet's follow."""
     found = collections.defaultdict(lambda: collections.defaultdict(list))
@@ -144,7 +196,7 @@ def add_wiktionary(words, path, ipa):
                 if len(g) < 3 or 'short section needs' in g or re.match(r'(the |an? )?(\w+ )?(\w+ )?(plural|past|present|third|participle|comparative|superlative|spelling|abbreviation|short form|form)\b.* of\b', g, re.I):
                     continue
                 ex = [x['text'].strip() for x in s.get('examples', []) if x.get('text') and len(x['text']) < 160][:2]
-                found[w][pos].append([pos, g, ex, []])
+                found[w][pos].append([pos, g, ex, [], -1])     # -1: from Wiktionary
             p = next((x['ipa'] for x in e.get('sounds', []) if x.get('ipa')), None)
             if p:
                 sound.setdefault(w, p)
@@ -153,10 +205,12 @@ def add_wiktionary(words, path, ipa):
         d = words.setdefault(w, {'m': [], 'c': 0, 'wk': 1})
         new += 'wk' in d
         main = [m[0] for m in d['m']]                       # most used part of speech first
-        order = list(dict.fromkeys([*main, *by_pos]))
+        order = list(dict.fromkeys([*main, *by_pos] if d['c'] >= 8 else [*by_pos, *main]))
         merged = []
         for p in order:
             old, extra = [m for m in d['m'] if m[0] == p], by_pos.get(p, [])[:5]
+            hint = bag(' '.join([m[1] for m in extra[:1]] + [x for m in extra[:1] for x in m[2]]))
+            old = settle_ties(w, old, hint)
             said = {m[1].lower() for m in old}
             extra = [m for m in extra if m[1].lower() not in said]
             first = [m for m in extra[:1] if leads(w, m[1])]
@@ -231,20 +285,27 @@ def main():
     z = {w: zipf_frequency(w, 'en') if w.isalpha() else 0 for w in words}
     promoted = usage_promote(words, z, a[3] if len(a) > 3 else None)
     os.makedirs(OUT, exist_ok=True)
-    shards, lines, pool, ex = [{} for _ in range(SHARDS)], [], 0, 0
+    shards, lines, pool, ex, many = [{} for _ in range(SHARDS)], [], 0, 0, 0
     for w in sorted(words, key=lambda w: (w.lower(), w)):
         d = words[w]
         common = is_common(w, d, words, z[w]) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
         pool += common
         ex += common and bool(d['m'][0][2])
         lines.append('\t'.join([w, str(round(z[w] * 100)), '1' if common else '', ' '.join(d.get('f', []))]).rstrip('\t'))
-        shards[shard(w)][w] = {k: d[k] for k in ('p', 'm') if k in d}
+        out = {'m': [m[:4] for m in d['m']]}
+        if 'p' in d:
+            out['p'] = d['p']
+        picks = card_picks(d['m'])
+        if len(picks) > 1:
+            out['k'] = picks
+            many += common
+        shards[shard(w)][w] = out
     for i, s in enumerate(shards):
         json.dump(s, open(f'{OUT}/{i}.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     open(idx, 'w', encoding='utf8').write('\n'.join(lines) + '\n')
     json.dump({'version': int(time.strftime('%Y%m%d%H')), 'words': len(words), 'random': pool, 'new': len(NEW)},
               open(f'{OUT}/version.json', 'w'))
-    print('words', len(words), 'random', pool, 'first meaning has example', ex, 'new', len(NEW))
+    print('words', len(words), 'random', pool, 'first meaning has example', ex, 'cards with 2-3 meanings', many, 'new', len(NEW))
 
 
 main()

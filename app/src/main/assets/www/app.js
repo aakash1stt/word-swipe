@@ -95,7 +95,7 @@ function card(i) {
   if (cards.has(i)) return cards.get(i);
   const w = trail[i], el = document.createElement('article');
   el.className = 'card'; el.style.background = `var(--${COLORS[i % COLORS.length]})`;
-  el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><p class="def"></p><div class="gap"></div>`;
+  el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><p class="def"></p><div class="gap"></div><div class="also" hidden></div>`;
   if (w.length > 11) el.firstChild.style.fontSize = Math.max(26, 44 * 11 / w.length) + 'px';
   el.querySelector('.ipa').onclick = e => { e.stopPropagation(); say(w); };
   cards.set(i, el);
@@ -105,15 +105,28 @@ function card(i) {
     el.querySelector('.def').innerHTML = `<span class="pos">${m[0]}</span> ${esc(m[1])}`;
     const x = m[2][0] || g?.example;
     if (x) el.querySelector('.gap').innerHTML = eg(x, w); else el.need = true;
+    const more = (d.k || [0]).slice(1).map(k => d.m[k]); let pos = m[0];
+    if (more.length) {
+      el.querySelector('.also').innerHTML = more.map(([p, t]) => { const tag = p === pos ? '' : `<span class="pos">${p}</span> `; pos = p; return `<p>${tag}${esc(t)}</p>`; }).join('');
+      el.querySelector('.also').hidden = false;
+    }
+    fit(el);
   });
   return el;
+}
+/* Small screen or long text: drop the last extra meaning until the word has room to breathe. */
+function fit(el) {
+  if (!el.isConnected) return;
+  const box = el.querySelector('.also');
+  while (box.lastElementChild && el.firstChild.offsetTop < 20) box.lastElementChild.remove();
+  if (!box.children.length) box.hidden = true;
 }
 function place(dy = 0, ms = 0) {
   const h = $('#feed').clientHeight, keep = new Set();
   for (const k of [-1, 0, 1]) {
     const el = card(at + k); if (!el) continue;
     keep.add(at + k);
-    if (!el.isConnected) $('#feed').append(el);
+    if (!el.isConnected) { $('#feed').append(el); fit(el); }
     el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.8,.2,1)` : 'none';
     el.style.transform = `translateY(${k * h + dy}px)`;
   }
@@ -132,6 +145,7 @@ function show(i) {
     if (navigator.onLine) box.innerHTML = shim;
     const g = await gap(w, el.data);
     box.innerHTML = g ? eg(g.example, w) : '';
+    fit(el);
     if (g) { el.need = false; box.firstChild.classList.add('fade'); const p = el.querySelector('.ipa span'); if (!p.textContent) p.innerHTML = ipa(g.ipa); }
   }), 350);
 }
@@ -139,12 +153,13 @@ function drag() {
   const f = $('#feed'); let y0 = null, x0, dy = 0, t0, target;
   f.onpointerdown = e => { if (at < 0) return; y0 = e.clientY; x0 = e.clientX; dy = 0; t0 = e.timeStamp; target = e.target; };
   f.onpointermove = e => {
-    if (y0 === null) return; dy = e.clientY - y0;
+    if (y0 === null || held) return; dy = e.clientY - y0;
     if (Math.abs(dy) > 8 && !f.hasPointerCapture(e.pointerId)) f.setPointerCapture(e.pointerId);
     if (Math.abs(dy) > 8) place(at === 0 && dy > 0 ? dy / 3 : dy);
   };
   const up = e => {
     if (y0 === null) return; y0 = null;
+    if (held) return place(0, 200);
     const v = dy / Math.max(1, e.timeStamp - t0);
     if (Math.abs(dy) < 8) { if (e.type === 'pointerup' && !target.closest('.ipa')) openEntry(trail[at]); return; }
     if (dy < -f.clientHeight * .18 || v < -.45) show(at + 1);
@@ -157,8 +172,9 @@ function drag() {
 
 /* ---------- full entry ---------- */
 const wide = () => matchMedia('(min-width:720px) and (min-height:481px)').matches;
-let current = null;
-async function openEntry(w) {
+let current = null; const stack = [];
+async function openEntry(w, deeper) {
+  if (deeper && current && current !== w) stack.push(current); else if (!deeper) stack.length = 0;
   current = w; const d = await entry(w); if (current !== w || !d) return;
   const g = kept(w, d); let html = '', pos = null;
   for (const [i, [p, def, ex, syn]] of d.m.entries()) {
@@ -173,7 +189,7 @@ async function openEntry(w) {
   $('#entry .say').onclick = () => say(w);
   $('#entry .sv').onclick = () => toggleSave(w);
   $('#entry .sh').onclick = () => { const t = `${w} (${d.m[0][0]}): ${d.m[0][1]}`; window.Native ? Native.share(t) : navigator.share?.({ text: t }); };
-  $('#detail').classList.add('open'); paint();
+  $('#detail').classList.add('open'); $('#scrim').classList.add('open'); paint();
   const box = $('#entry .gap');
   if (box) {
     if (navigator.onLine) box.innerHTML = shim;
@@ -183,13 +199,85 @@ async function openEntry(w) {
     if (current === w) box.innerHTML = n ? eg(n.example, w) : '';
   }
 }
-const closeEntry = () => $('#detail').classList.remove('open');
-$('#entry').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b && known.has(b.dataset.w)) { remember(b.dataset.w); openEntry(b.dataset.w); } });
-(() => { let y = null; const d = $('#detail');
-  $('#grip').onpointerdown = e => { y = e.clientY; e.target.setPointerCapture(e.pointerId); d.style.transition = 'none'; };
-  $('#grip').onpointermove = e => { if (y !== null) d.style.transform = `translateY(${Math.max(0, e.clientY - y)}px)`; };
-  $('#grip').onpointerup = $('#grip').onpointercancel = e => { d.style.transition = d.style.transform = ''; if (y !== null && (e.clientY - y > 60 || Math.abs(e.clientY - y) < 6)) closeEntry(); y = null; };
-  document.addEventListener('click', e => { if (!wide() && d.classList.contains('open') && e.target === d && e.offsetY < 0) closeEntry(); });
+const closeEntry = () => { $('#detail').classList.remove('open'); $('#scrim').classList.remove('open'); stack.length = 0; };
+$('#entry').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b && known.has(b.dataset.w)) { remember(b.dataset.w); openEntry(b.dataset.w, true); } });
+$('#scrim').onclick = closeEntry;
+/* Pull the sheet down from anywhere on it. While its text is scrolled, the finger scrolls; at the top, it pulls. */
+(() => {
+  const d = $('#detail'), text = $('#entry'), dim = $('#scrim'); let y0 = null, x0, t0, dy = 0, mode;
+  d.addEventListener('touchstart', e => { if (wide() || e.touches.length > 1) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = e.timeStamp; dy = 0; mode = null; }, { passive: true });
+  d.addEventListener('touchmove', e => {
+    if (y0 === null || held) return;
+    dy = e.touches[0].clientY - y0; const dx = e.touches[0].clientX - x0;
+    if (!mode) { if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return; mode = dy > 0 && dy > Math.abs(dx) && (text.scrollTop <= 0 || !text.contains(e.target)) ? 'pull' : 'scroll'; }
+    if (mode !== 'pull') return;
+    if (e.cancelable) e.preventDefault();
+    d.style.transition = dim.style.transition = 'none';
+    d.style.transform = `translateY(${Math.max(0, dy)}px)`; dim.style.opacity = Math.max(0, 1 - dy / d.clientHeight);
+  }, { passive: false });
+  const end = e => {
+    if (y0 === null) return; y0 = null;
+    if (mode !== 'pull') return;
+    d.style.transition = d.style.transform = dim.style.transition = dim.style.opacity = '';
+    if (e.type === 'touchend' && (dy > d.clientHeight * .25 || (dy > 30 && dy / (e.timeStamp - t0) > .5))) closeEntry();
+  };
+  d.addEventListener('touchend', end); d.addEventListener('touchcancel', end);
+  $('#grip').onclick = closeEntry;
+})();
+
+/* ---------- hold any word to peek at its meaning ---------- */
+let held = false;
+const READ = '.card .def, .card .eg, .also p, #entry li, #entry .eg, #quiz .def, #quiz .eg';
+function wordAt(x, y) {
+  const r = document.caretRangeFromPoint?.(x, y), n = r?.startContainer;
+  if (!n || n.nodeType !== 3) return null;
+  const t = n.data, ok = c => c && /[\p{L}'’-]/u.test(c); let a = r.startOffset, b = a;
+  while (ok(t[a - 1])) a--; while (ok(t[b])) b++;
+  while (a < b && !/\p{L}/u.test(t[a])) a++; while (b > a && !/\p{L}/u.test(t[b - 1])) b--;
+  if (a === b) return null;
+  const range = document.createRange(); range.setStart(n, a); range.setEnd(n, b);
+  const box = range.getBoundingClientRect();
+  if (x < box.left - 14 || x > box.right + 14 || y < box.top - 14 || y > box.bottom + 14) return null;
+  return { text: t.slice(a, b), range, box };
+}
+function meant(text) {
+  const q = text.replace(/’/g, "'").toLowerCase().replace(/'s$/, ''), b = base(q);
+  // "makes" -> make, but "running shoes" keeps its own entry if that is the commoner word
+  const own = known.has(text) ? text : known.has(q) ? q : null;
+  if (own && !(b[0] && zipf[known.get(b[0])] > zipf[known.get(own)] + 60)) return own;
+  return b[0] || own || q.split('-').find(x => x.length > 2 && known.has(x)) || null;
+}
+async function peek(hit) {
+  const w = meant(hit.text), d = w && await entry(w); if (!d) return unpeek();
+  const p = $('#peek'), on = () => icon(S.saved[w] ? 'mark-fill' : 'mark');
+  p.innerHTML = `<div><b>${esc(w)}</b><button aria-label="Listen">${icon('sound')}</button><button aria-label="Save">${on()}</button></div><p><span class="pos">${d.m[0][0]}</span> ${esc(d.m[0][1])}</p>`;
+  const [a, s] = p.querySelectorAll('button');
+  a.onclick = e => { e.stopPropagation(); say(w); };
+  s.onclick = e => { e.stopPropagation(); toggleSave(w); s.innerHTML = on(); };
+  p.onclick = () => { unpeek(); if (quiz) endQuiz(); remember(w); openEntry(w, $('#detail').classList.contains('open')); };
+  p.hidden = false; p.style.animation = 'none'; p.offsetWidth; p.style.animation = '';
+  const h = p.offsetHeight, l = Math.min(innerWidth - p.offsetWidth - 16, Math.max(16, hit.box.left + hit.box.width / 2 - p.offsetWidth / 2));
+  p.style.left = l + 'px'; p.style.top = (hit.box.top - h - 12 > 12 ? hit.box.top - h - 12 : hit.box.bottom + 12) + 'px';
+}
+function unpeek() { $('#peek').hidden = true; window.CSS?.highlights?.delete('held'); }
+(() => {
+  let timer, x, y;
+  document.addEventListener('pointerdown', e => {
+    held = false; clearTimeout(timer);
+    if (!$('#peek').hidden && !$('#peek').contains(e.target)) { unpeek(); held = true; return; }   // this tap only closes the peek
+    if (!e.isPrimary || !e.target.closest(READ)) return;
+    x = e.clientX; y = e.clientY;
+    timer = setTimeout(() => {
+      const hit = wordAt(x, y); if (!hit) return;
+      held = true; window.Native?.tick?.();
+      if (window.Highlight && CSS.highlights) CSS.highlights.set('held', new Highlight(hit.range));
+      peek(hit);
+    }, 380);
+  }, true);
+  document.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) clearTimeout(timer); }, true);
+  for (const t of ['pointerup', 'pointercancel', 'scroll']) document.addEventListener(t, () => clearTimeout(timer), true);
+  document.addEventListener('click', e => { if (held && !$('#peek').contains(e.target)) { e.stopPropagation(); e.preventDefault(); } held = false; }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
 })();
 
 /* ---------- lists ---------- */
@@ -289,7 +377,7 @@ function paint() {
   if (document.body.dataset.tab === 'mine') mine();
 }
 function go(tab) {
-  document.body.dataset.tab = tab; closeEntry();
+  document.body.dataset.tab = tab; unpeek(); closeEntry();
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
   if (tab === 'random') { place(); if (wide() && trail[at]) openEntry(trail[at]); }
   if (tab === 'search' && !$('#q').value) $('#q').focus();
@@ -303,7 +391,9 @@ $('#know').onclick = () => {
   toast(w, () => { delete S.known[w]; if (s) S.saved[w] = s; store('known'); store('saved'); show(i); });
 };
 window.onBack = () => {
-  if (quiz) endQuiz(); else if (!wide() && $('#detail').classList.contains('open')) closeEntry();
+  if (!$('#peek').hidden) unpeek();
+  else if (quiz) endQuiz(); else if (stack.length) { const w = stack.pop(); openEntry(w, true).then(() => 0); stack.pop(); }
+  else if (!wide() && $('#detail').classList.contains('open')) closeEntry();
   else if (document.body.dataset.tab !== 'random') go('random'); else return false;
   return true;
 };
