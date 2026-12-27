@@ -2542,7 +2542,7 @@ aesthetically	319	1
 aesthetician	166
 aesthetics	359
 aestival	0
-aestivate	0
+aestivate	0	1
 aestivation	122
 AEthelberht of Kent	0
 AEthelred of Wessex	0
@@ -5580,7 +5580,7 @@ anaplasmosis	133
 anaplastic	191
 anaplasty	0
 Anaprox	0
-anapsid	0
+anapsid	0	1
 anapsid reptile	0
 Anapsida	0
 Anapurna	0
@@ -6496,7 +6496,7 @@ Antarctic Peninsula	0
 Antarctic Zone	0
 Antarctica	353
 Antares	248
-antbird	0
+antbird	0	1
 ante	333	1
 ante meridiem	0
 ante up	0
@@ -6847,7 +6847,7 @@ antimuon	0
 antimycin	107
 antimycotic	0
 antimycotic agent	0
-antinatalism	0
+antinatalism	0	1
 antineoplastic	186
 antineoplastic antibiotic	0
 antineoplastic drug	0
@@ -7314,7 +7314,7 @@ Apostolic Father	0
 Apostolic Palace	0
 apostolical	112
 apostrophe	276	1
-apostrophic	0
+apostrophic	0	1
 apostrophise	0
 apostrophize	0
 apothecaries' ounce	0
@@ -7972,7 +7972,7 @@ archon	250	1
 Archosargus	0
 Archosargus probatocephalus	0
 Archosargus rhomboidalis	0
-archosaur	0
+archosaur	0	1
 Archosauria	0
 archosaurian	0
 archosaurian reptile	0
@@ -7980,7 +7980,7 @@ archpriest	165
 archway	267	1
 Arcidae	0
 arciform	0
-arcminute	0
+arcminute	0	1
 arco	256	1
 arcsec	156
 arcsecant	0
@@ -8554,7 +8554,7 @@ arsenic group	0
 arsenic trioxide	0
 arsenical	145
 arsenide	213
-arsenious	0
+arsenious	0	1
 arsenopyrite	126
 arsenous anhydride	0
 arsenous oxide	0
@@ -10541,7 +10541,7 @@ authorized	412	1
 authorized shares	0
 authorized stock	0
 Authorized Version	0
-authorizer	0
+authorizer	0	1
 authorship	315	1
 autism	397	1
 autism spectrum condition	0
@@ -10601,7 +10601,7 @@ autoecious	0
 autoerotic	177
 autoeroticism	0
 autoerotism	0
-autofellatio	0
+autofellatio	0	1
 autofluorescence	141
 autofluorescent	0
 autofocus	252	1
@@ -10733,7 +10733,7 @@ autotomic	0
 autotomise	0
 autotomize	0
 autotomy	118
-autotroph	0
+autotroph	0	1
 autotrophic	161
 autotrophic organism	0
 autotype	0
@@ -11742,7 +11742,7 @@ Balkans	325
 balker	0
 balkiness	0
 balking	186
-balkline	0
+balkline	0	1
 balky	157		balkier balkiest
 Ball	504
 ball	504	1
@@ -16749,7 +16749,7 @@ bohemianism	149
 Bohme	103
 Bohr	265
 Bohr theory	0
-bohrium	0
+bohrium	0	1
 Boidae	0
 boil	383	1
 boil down	0
@@ -18742,7 +18742,7 @@ bromegrass	0
 Bromelia	0
 Bromeliaceae	0
 bromeosin	0
-bromic	0
+bromic	0	1
 bromic acid	0
 bromide	270	1
 bromide paper	0
@@ -18773,7 +18773,7 @@ bronchial pneumonia	0
 bronchial tube	0
 bronchial vein	0
 bronchiolar	0
-bronchiole	0
+bronchiole	0	1
 bronchiolitis	182
 bronchitic	0
 bronchitis	292	1
@@ -19824,7 +19824,7 @@ bush vetch	0
 bush violet	0
 bush willow	0
 bush-league	0
-bushbaby	0
+bushbaby	0	1
 bushbuck	130
 bushed	178
 bushel	279	1	bushelled bushelling
@@ -21529,7 +21529,7 @@ Canticles	192
 cantilever	272	1
 cantilever bridge	0
 cantillate	0
-cantillation	0
+cantillation	0	1
 cantle	148
 canto	281	1
 Canton	355
@@ -21909,7 +21909,7 @@ capon	219
 Capone	292
 caponise	0
 caponize	0
-caporegime	0
+caporegime	0	1
 Caporetto	142
 capote	259	1
 Capoten	0
@@ -23315,7 +23315,7 @@ cathartid	0
 Cathartidae	0
 Cathay	278
 Cathaya	0
-cathead	0
+cathead	0	1
 cathect	0
 cathectic	0
 cathedra	196
@@ -23640,7 +23640,7 @@ cedarn	0
 cedarwood	182
 cede	286	1
 cedi	196
-cedilla	0
+cedilla	0	1
 ceding	258	1
 ceding back	0
 Cedrela	103
@@ -25604,7 +25604,7 @@ chili powder	0
 chili sauce	0
 chili vinegar	0
 chiliad	113
-chiliagon	0
+chiliagon	0	1
 chiliasm	0
 chiliast	0
 chiliastic	0
@@ -26140,7 +26140,7 @@ chordate genus	0
 Chordeiles	0
 chorditis	0
 chordomesoderm	0
-chordophone	0
+chordophone	0	1
 Chordospartium	0
 chore	315	1
 chorea	181
@@ -26153,7 +26153,7 @@ choric	0
 chorine	114
 chorioallantoic membrane	0
 chorioallantois	0
-choriomeningitis	0
+choriomeningitis	0	1
 chorion	160
 chorionic	205
 chorionic villus	0
@@ -27695,7 +27695,7 @@ clinker-built	0
 clinking	227
 clinocephalism	0
 clinocephaly	0
-clinodactyly	0
+clinodactyly	0	1
 clinometer	114
 Clinopodium	0
 Clinopodium grandiflorum	0
@@ -29078,7 +29078,7 @@ colorist	233
 colorize	157
 colorless	302	1
 colorlessness	0
-colorpoint	0
+colorpoint	0	1
 colors	446	1
 Colossae	113
 colossal	337	1
@@ -30303,7 +30303,7 @@ concha	235		conchae
 conchfish	0
 conchoid	0
 conchoid of Nicomedes	0
-conchologist	0
+conchologist	0	1
 conchology	158
 concierge	313	1
 conciliable	0
@@ -31248,7 +31248,7 @@ contra danse	0
 contraband	312	1
 contrabandist	0
 contrabass	158
-contrabassoon	0
+contrabassoon	0	1
 contrabassoonist	0
 contraception	326	1
 contraceptive	311	1
@@ -31631,7 +31631,7 @@ Copernicia alba	0
 Copernicia australis	0
 Copernicia cerifera	0
 Copernicia prunifera	0
-copernicium	0
+copernicium	0	1
 Copernicus	272
 copesetic	0
 copesettic	0
@@ -31708,7 +31708,7 @@ copy editor	0
 copy out	0
 copybook	176
 copycat	292	1
-copyedit	0
+copyedit	0	1
 copyhold	140
 copyholder	0
 copying	368	1
@@ -32001,7 +32001,7 @@ Cornishwoman	0
 cornmeal	247
 cornmeal mush	0
 cornpone	102
-cornsilk	0
+cornsilk	0	1
 cornsmut	0
 cornstalk	164
 cornstarch	250	1
@@ -34493,7 +34493,7 @@ curacy	190
 curandera	128
 curandero	130
 curare	194
-curassow	0
+curassow	0	1
 curate	303	1
 curative	266	1
 curator	355	1
@@ -35043,7 +35043,7 @@ Cynocephalus variegatus	0
 Cynodon	159
 Cynodon dactylon	0
 Cynodon plectostachyum	0
-cynodont	0
+cynodont	0	1
 Cynodontia	0
 Cynoglossidae	0
 Cynoglossum	0
@@ -35748,7 +35748,7 @@ Darlingtonia	0
 Darlingtonia californica	0
 Darmera	0
 Darmera peltata	0
-darmstadtium	0
+darmstadtium	0	1
 darn	361	1
 darned	263	1
 darnel	140
@@ -36352,7 +36352,7 @@ decaliter	0
 decalitre	0
 Decalogue	202
 decameter	0
-decametre	0
+decametre	0	1
 decamp	218
 decampment	0
 decanedioic acid	0
@@ -36444,7 +36444,7 @@ decigram	0
 decile	203
 deciliter	164
 decilitre	0
-decillion	0
+decillion	0	1
 decimal	328	1
 decimal digit	0
 decimal fraction	0
@@ -36461,7 +36461,7 @@ decimalize	0
 decimate	250	1
 decimation	235
 decimeter	121
-decimetre	0
+decimetre	0	1
 Decimus Junius Juvenalis	0
 decipher	314	1
 decipherable	161
@@ -38281,7 +38281,7 @@ devitalise	0
 devitalization	0
 devitalize	0
 devitrify	0		devitrified
-devoice	0
+devoice	0	1
 devoid	342	1
 devoir	178
 devolution	306	1
@@ -38519,7 +38519,7 @@ diaphyseal	133
 diaphysial	0
 diaphysis	116		diaphyses
 diapir	102
-diapsid	0
+diapsid	0	1
 diapsid reptile	0
 Diapsida	0
 diarchy	104
@@ -38646,7 +38646,7 @@ dicloxacillin	0
 dicot	141
 dicot family	0
 dicot genus	0
-dicotyledon	0
+dicotyledon	0	1
 Dicotyledonae	0
 Dicotyledones	0
 dicotyledonous	143
@@ -39118,7 +39118,7 @@ Dionysus	264
 dioon	0
 Diophantus	124
 diopter	179
-dioptre	0
+dioptre	0	1
 Dior	315
 diorama	249
 diorite	193
@@ -39373,7 +39373,7 @@ disagreement	366	1
 disallow	257	1
 disambiguate	162
 disambiguation	226
-disambiguator	0
+disambiguator	0	1
 disappear	409	1
 disappearance	374	1
 disappearing	360	1
@@ -41722,7 +41722,7 @@ drogue chute	0
 drogue parachute	0
 droll	258	1
 drollery	138
-dromaeosaur	0
+dromaeosaur	0	1
 Dromaeosauridae	0
 Dromaius	0
 Dromaius novaehollandiae	0
@@ -42023,7 +42023,7 @@ dubiousness	117
 dubitable	0
 Dublin	408
 Dubliner	172
-dubnium	0
+dubnium	0	1
 DuBois Heyward	0
 Dubonnet	162
 DuBose Heyward	0
@@ -43779,7 +43779,7 @@ Elaphe obsoleta	0
 elaphure	0
 Elaphurus	0
 Elaphurus davidianus	0
-elapid	0
+elapid	0	1
 elapid snake	0
 Elapidae	0
 elapse	203
@@ -46993,7 +46993,7 @@ Euryalida	0
 Eurydice	233
 Eurylaimi	0
 Eurylaimidae	0
-eurypterid	0
+eurypterid	0	1
 Eurypterida	0
 eurythmics	210
 eurythmy	121
@@ -50607,7 +50607,7 @@ femoral vein	0
 femoris	173
 femtochemistry	0
 femtometer	0
-femtometre	0
+femtometre	0	1
 femtosecond	210
 femtovolt	0
 femur	300	1	femora
@@ -52348,7 +52348,7 @@ Flemish dialect	0
 Flemish language	0
 Flemish-speaking	0
 flense	0
-flerovium	0
+flerovium	0	1
 flesh	420	1
 flesh fly	0
 flesh out	0
@@ -52949,7 +52949,7 @@ foghorn	230
 foglamp	0
 fogless	0
 foglike	0
-fogsignal	0
+fogsignal	0	1
 fogy	124
 fogyish	0
 fohn	0
@@ -60929,7 +60929,7 @@ gibbsite	101
 gibe	197
 gibelike	0
 gibibit	0
-gibibyte	0
+gibibyte	0	1
 gibingly	0
 Gibit	0
 giblet	151
@@ -61453,7 +61453,7 @@ global organization	0
 Global Positioning System	0
 global warming	0
 globalisation	295	1
-globalise	0
+globalise	0	1
 globalization	346	1
 globalize	163
 globally	382	1
@@ -61949,7 +61949,7 @@ Goldberg	350
 goldbrick	0
 goldbricking	0
 goldcrest	144
-goldcup	0
+goldcup	0	1
 golden	467	1
 Golden Age	0
 golden age	0
@@ -65033,7 +65033,7 @@ Halogeton souda	0
 halon	191
 haloperidol	200
 halophil	0
-halophile	0
+halophile	0	1
 halophyte	0
 Haloragaceae	0
 Haloragidaceae	0
@@ -65783,7 +65783,7 @@ Hassid	112
 Hassidic	159
 Hassidim	0
 Hassidism	0
-hassium	0
+hassium	0	1
 hassle	357	1
 hassock	121
 hastate	0
@@ -66895,7 +66895,7 @@ henceforward	178
 henchman	291	1
 henchwoman	105
 hencoop	0
-hendecagon	0
+hendecagon	0	1
 hendecahedron	0
 hendiadys	0
 Hendrik Antoon Lorentz	0
@@ -67038,7 +67038,7 @@ Hepburn	318
 Hephaestus	221
 Hephaistos	113
 heptad	106
-heptadecagon	0
+heptadecagon	0	1
 heptadecahedron	0
 heptadecanoic acid	0
 heptagon	133
@@ -67387,7 +67387,7 @@ Heterotheca	0
 Heterotheca villosa	0
 heterothermic	0
 Heterotrichales	0
-heterotroph	0
+heterotroph	0	1
 heterotrophic	198
 heterozygosity	179
 heterozygote	155
@@ -67414,7 +67414,7 @@ hex nut	0
 hexachlorophene	0
 hexacosanoic acid	0
 hexad	0
-hexadecagon	0
+hexadecagon	0	1
 hexadecahedron	0
 hexadecanoic acid	0
 hexadecimal	242
@@ -70193,7 +70193,7 @@ hydroxytetracycline	0
 hydroxyzine	172
 hydroxyzine hydrochloride	0
 Hydrozoa	139
-hydrozoan	0		hydrozoa
+hydrozoan	0	1	hydrozoa
 Hydrus	132
 Hyemoschus	0
 Hyemoschus aquaticus	0
@@ -70385,7 +70385,7 @@ hyperlipidaemia	125
 hyperlipidemia	195
 hyperlipoidaemia	0
 hyperlipoidemia	0
-hyperlipoproteinemia	0
+hyperlipoproteinemia	0	1
 hypermarket	217
 hypermart	0
 Hypermastigina	0
@@ -70399,7 +70399,7 @@ hypermetropy	0
 hypermotility	0
 hypernatremia	130
 hypernym	0
-hypernymy	0
+hypernymy	0	1
 Hyperoartia	0
 Hyperodontidae	0
 Hyperoglyphe	0
@@ -70850,7 +70850,7 @@ iconography	288	1
 iconolatry	0
 iconology	135
 iconoscope	113
-icosagon	0
+icosagon	0	1
 icosahedral	179
 icosahedron	186		icosahedra
 icosidodecahedron	0
@@ -75282,7 +75282,7 @@ Italianness	0
 Italic	273
 italic	273	1
 Italic language	0
-italicise	0
+italicise	0	1
 italicize	162
 italics	314
 Italo Calvino	0
@@ -76345,7 +76345,7 @@ jinrikisha	101
 jinx	314	1
 jinxed	240
 jiqui	0
-jird	0
+jird	0	1
 Jirga	211
 Jirrbal	0
 Jirrbal language	0
@@ -78093,7 +78093,7 @@ kibbutz	271	1	kibbutzim
 kibbutznik	0
 kibe	120
 kibibit	0
-kibibyte	0
+kibibyte	0	1
 kibit	0
 kibitz	127
 kibitzer	103
@@ -78869,7 +78869,7 @@ Kotoko language	0
 kotow	0
 koudou	0
 koumiss	0
-kouprey	0
+kouprey	0	1
 Koussevitzky	153
 Kovna	0
 Kovno	167
@@ -79691,7 +79691,7 @@ Lancastrian line	0
 lance	394	1
 lance corporal	0
 lance-shaped	0
-lancelet	0
+lancelet	0	1
 lancelike	0
 Lancelot	298
 lanceolate	241
@@ -79875,7 +79875,7 @@ lantern slide	0
 lantern wheel	0
 lantern-fly	0
 lantern-jawed	0
-lanternfish	0
+lanternfish	0	1
 lanthanide	189
 lanthanide series	0
 lanthanoid	0
@@ -81419,7 +81419,7 @@ Leptarrhena pyrolifolia	0
 Leptinotarsa	0
 Leptinotarsa decemlineata	0
 leptocephalus	0		leptocephali
-leptodactylid	0
+leptodactylid	0	1
 leptodactylid frog	0
 Leptodactylidae	0
 Leptodactylus	0
@@ -82573,7 +82573,7 @@ linguistically	269	1
 linguistics	343	1
 linguistics department	0
 lingulate	0
-linguolabial	0
+linguolabial	0	1
 lingustic	0
 Lingvo Kosmopolita	0
 liniment	189
@@ -83074,7 +83074,7 @@ liveried	184
 liverish	0
 liverleaf	0
 Livermore	294
-livermorium	0
+livermorium	0	1
 Liverpool	443
 Liverpudlian	183
 liverwort	137
@@ -85828,7 +85828,7 @@ malachite	248
 malacia	0
 Malaclemys	0
 Malaclemys centrata	0
-malacologist	0
+malacologist	0	1
 malacology	114
 Malaconotinae	0
 malacophily	0
@@ -86320,7 +86320,7 @@ manfully	205
 manfulness	0
 manga	397	1
 mangabey	118
-manganate	0
+manganate	0	1
 manganese	311	1
 manganese bronze	0
 manganese steel	0
@@ -86586,7 +86586,7 @@ map maker	0
 map out	0
 map projection	0
 map-reader	0
-mapinguari	0
+mapinguari	0	1
 maple	386	1
 maple family	0
 maple sugar	0
@@ -88016,7 +88016,7 @@ meaty	301	1	meatier meatiest
 Mebaral	0
 mebendazole	156
 mebibit	0
-mebibyte	0
+mebibyte	0	1
 Mecca	338
 mecca	338
 Meccano	201
@@ -88366,7 +88366,7 @@ Meister Eckhart	0
 Meitei	0
 Meitei language	0
 Meitner	173
-meitnerium	0
+meitnerium	0	1
 MEK	276
 Mekong	283
 Mekong River	0
@@ -88860,7 +88860,7 @@ Mercurialis perennis	0
 mercuric	172
 mercuric chloride	0
 Mercurochrome	131
-mercurous	0
+mercurous	0	1
 mercurous chloride	0
 Mercury	402
 mercury	402	1
@@ -89527,7 +89527,7 @@ microbrewery	210
 Microcentrum	0
 microcephalic	115
 microcephalous	0
-microcephalus	0
+microcephalus	0	1
 microcephaly	217
 microchip	287	1
 Microchiroptera	0
@@ -91470,7 +91470,7 @@ monoclonal antibody	0
 monocot	152
 monocot family	0
 monocot genus	0
-monocotyledon	0
+monocotyledon	0	1
 Monocotyledonae	0
 Monocotyledones	0
 monocotyledonous	139
@@ -92012,7 +92012,7 @@ Mosan	0
 Mosander	0
 Moschus	129
 Moschus moschiferus	0
-moscovium	0
+moscovium	0	1
 Moscow	442
 Moscow Kremlin	0
 Moselle	226
@@ -95704,7 +95704,7 @@ nihilistic	250	1
 nihilistic delusion	0
 nihility	0
 Nihon	254
-nihonium	0
+nihonium	0	1
 Niihau	146
 Niihau Island	0
 NIJ	178
@@ -95986,7 +95986,7 @@ Nobel Laureate	0
 Nobel prize	0
 Nobelist	112
 Nobelit	0
-nobelium	0
+nobelium	0	1
 nobility	347	1
 noble	424	1
 noble cane	0
@@ -96332,7 +96332,7 @@ nonhierarchic	0
 nonhierarchical	0
 nonhuman	251	1
 nonidentity	0
-nonillion	0
+nonillion	0	1
 nonimitative	0
 nonimmune	0
 nonindulgence	0
@@ -97863,7 +97863,7 @@ oconee bells	0
 ocotillo	164
 Oct	435
 octad	0
-octadecagon	0
+octadecagon	0	1
 octadecahedron	0
 octadecanoic acid	0
 octagon	291	1
@@ -97888,7 +97888,7 @@ Octavian	260
 octavo	231
 octet	224
 octette	0
-octillion	0
+octillion	0	1
 October	511
 October 12	0
 October 24	0
@@ -98189,7 +98189,7 @@ oftentimes	309	1
 ofttimes	157
 Ogalala	0
 Ogalala language	0
-oganesson	0
+oganesson	0	1
 Ogcocephalidae	0
 Ogden	319
 Ogden Nash	0
@@ -99085,7 +99085,7 @@ open-hearth process	0
 open-minded	0
 open-plan	0
 open-source	0
-openbill	0
+openbill	0	1
 opencast	212
 opencast mining	0
 opencut	0
@@ -100113,7 +100113,7 @@ ornithologist	226
 ornithology	252	1
 ornithomimid	0
 Ornithomimida	0
-ornithopod	0
+ornithopod	0	1
 ornithopod dinosaur	0
 Ornithopoda	0
 ornithopter	147
@@ -100530,7 +100530,7 @@ oubliette	164
 ought	435	1
 oughta	255	1
 oughtn't	0
-ouguiya	0
+ouguiya	0	1
 Ouija	274
 Ouija board	0
 Oujda	136
@@ -101536,11 +101536,11 @@ pachisi	0
 pachouli	0
 pachuco	129
 Pachycephala	0
-pachycephalosaur	0
+pachycephalosaur	0	1
 pachycephalosaurus	0
 pachycheilia	0
 pachyderm	180
-pachyderma	0
+pachyderma	0	1
 pachydermal	0
 pachydermatous	0
 pachydermic	0
@@ -101658,7 +101658,7 @@ paddy	362	1
 paddy field	0
 paddy wagon	0
 paddymelon	0
-pademelon	0
+pademelon	0	1
 Paderewski	181
 padlock	268	1
 padouk	0
@@ -101855,7 +101855,7 @@ palatableness	0
 palatably	0
 palatal	238
 palatalise	0
-palatalised	0
+palatalised	0	1
 palatalize	0
 palatalized	142
 palate	335	1
@@ -104093,7 +104093,7 @@ pelvic inflammatory disease	0
 pelvimeter	0
 pelvimetry	0
 pelvis	326	1	pelves
-pelycosaur	0
+pelycosaur	0	1
 Pelycosauria	0
 Pembroke	307
 Pembroke Welsh corgi	0
@@ -104288,7 +104288,7 @@ pent	295	1
 pent-up	0
 pentacle	193
 pentad	144
-pentadecagon	0
+pentadecagon	0	1
 pentadecahedron	0
 pentaerythritol	139
 Pentagon	370
@@ -105771,7 +105771,7 @@ phoneme	244
 phonemic	244
 phonemic system	0
 phonemically	118
-phonemics	0
+phonemics	0	1
 phoner	115
 phonetic	302	1
 phonetic alphabet	0
@@ -105779,7 +105779,7 @@ phonetic property	0
 phonetic symbol	0
 phonetic transcription	0
 phonetically	251	1
-phonetician	0
+phonetician	0	1
 phonetics	257	1
 phoney	269	1
 phonic	197
@@ -106309,7 +106309,7 @@ Pico de Orizaba	0
 picofarad	0
 Picoides	0
 picometer	0
-picometre	0
+picometre	0	1
 picornavirus	105
 picosecond	187
 picot	230
@@ -107315,7 +107315,7 @@ placidness	0
 Placido Domingo	0
 Placidyl	0
 placket	164
-placoderm	0
+placoderm	0	1
 Placodermi	0
 placoid	109
 Placuna	0
@@ -108104,7 +108104,7 @@ pluperfect tense	0
 plural	355	1
 plural form	0
 pluralisation	0
-pluralise	0
+pluralise	0	1
 pluralism	290	1
 pluralist	224
 pluralistic	257	1
@@ -109218,7 +109218,7 @@ popular opinion	0
 Popular Struggle Front	0
 popularisation	163
 popularise	207
-populariser	0
+populariser	0	1
 popularism	0
 popularity	424	1
 popularity contest	0
@@ -109548,7 +109548,7 @@ postal code	0
 postal order	0
 Postal Rate Commission	0
 postal service	0
-postalveolar	0
+postalveolar	0	1
 postalveolar consonant	0
 postbag	124
 postbiblical	0
@@ -109804,7 +109804,7 @@ Potomac	331
 Potomac River	0
 potomania	0
 Potoroinae	0
-potoroo	0
+potoroo	0	1
 Potorous	0
 Potos	113
 Potos caudivolvulus	0
@@ -110329,7 +110329,7 @@ predawn	204
 predecease	114
 predecessor	382	1
 predecide	0
-predefine	0
+predefine	0	1
 predeposit	0
 predesign	0
 predestinarian	104
@@ -110415,7 +110415,7 @@ preferred stock	0
 prefiguration	121
 prefigurative	111
 prefigure	157
-prefile	0
+prefile	0	1
 prefill	0
 prefix	323	1
 prefix notation	0
@@ -111719,7 +111719,7 @@ propagation	334	1
 propagative	0
 propagator	199
 propanal	0
-propanamide	0
+propanamide	0	1
 propane	321	1
 propanediol	142
 propanoic acid	0
@@ -112044,7 +112044,7 @@ protoctist family	0
 protoctist genus	0
 protoctist order	0
 Protoctista	0
-protogalaxy	0
+protogalaxy	0	1
 protogeometric	0
 protoheme	0
 protohemin	0
@@ -113728,7 +113728,7 @@ quadrilateral	237
 quadrilaterals	165
 quadrille	206
 quadrillion	210
-quadrillionth	0
+quadrillionth	0	1
 quadripara	0
 quadripartite	145
 quadriphonic	0
@@ -114182,7 +114182,7 @@ quintessential	303	1
 quintet	285	1
 quintette	116
 quintillion	179
-quintillionth	0
+quintillionth	0	1
 quintipara	0
 quintuple	214
 quintuplet	124
@@ -114953,7 +114953,7 @@ rangpur	174
 rangpur lime	0
 rangy	191		rangier rangiest
 rani	299	1
-ranid	0
+ranid	0	1
 Ranidae	0
 ranitidine	178
 rank	444	1
@@ -115452,7 +115452,7 @@ readability	275	1
 readable	329	1
 readably	0
 readapt	119
-readd	0
+readd	0	1
 readdress	137
 reader	434	1
 readership	312	1
@@ -115692,7 +115692,7 @@ rebirth	340	1
 reblast	0
 rebleach	0
 reblend	0
-reblock	0
+reblock	0	1
 reblog	189
 reboil	0
 rebolt	0
@@ -115758,7 +115758,7 @@ recasting	237
 recategorisation	0
 recategorise	0
 recategorization	0
-recategorize	0
+recategorize	0	1
 recce	222
 recco	175
 reccy	0
@@ -116975,7 +116975,7 @@ Rejoicing of the Law	0
 Rejoicing over the Law	0
 rejoin	319	1
 rejoinder	220
-rejoint	0
+rejoint	0	1
 rejudge	0
 rejumble	0
 rejustify	0
@@ -119704,7 +119704,7 @@ rocketry	224
 rockfish	223		rockfishes
 rockfoil	0
 Rockford	316
-rockhole	0
+rockhole	0	1
 Rockies	339
 rockiness	0
 rocking chair	0
@@ -119763,7 +119763,7 @@ roebuck	265	1
 Roentgen	188
 roentgen	188
 roentgen ray	0
-roentgenium	0
+roentgenium	0	1
 roentgenogram	0
 roentgenographic	0
 roentgenography	0
@@ -120993,7 +120993,7 @@ rutherford	337
 Rutherford atom	0
 Rutherford B. Hayes	0
 Rutherford Birchard Hayes	0
-rutherfordium	0
+rutherfordium	0	1
 ruthful	0
 ruthfulness	0
 ruthless	365	1
@@ -122625,7 +122625,7 @@ saurel	110
 Sauria	102
 saurian	185
 Saurischia	0
-saurischian	0
+saurischian	0	1
 saurischian dinosaur	0
 Sauromalus	0
 Sauromalus obesus	0
@@ -123378,7 +123378,7 @@ scissors	358
 scissors grip	0
 scissors hold	0
 scissors kick	0
-scissortail	0
+scissortail	0	1
 scissortailed flycatcher	0
 scissure	0
 Sciuridae	0
@@ -125085,7 +125085,7 @@ semiology	150
 semiopaque	0
 semiotic	231
 semiotical	0
-semiotician	0
+semiotician	0	1
 semiotics	249
 semiparasite	0
 semiparasitic	0
@@ -125404,7 +125404,7 @@ septicaemia	214
 septicemia	196
 septicemic	119
 septicemic plague	0
-septillion	0
+septillion	0	1
 Septobasidiaceae	0
 Septobasidium	0
 Septobasidium pseudopedicellatum	0
@@ -127443,7 +127443,7 @@ sightseeing	314	1
 sightseer	155
 sightsing	0
 SIGINT	223
-siglum	0
+siglum	0	1
 sigma	351	1
 sigmatic aorist	0
 Sigmodon	0
@@ -129993,7 +129993,7 @@ sociobiology	192
 sociocultural	247
 socioeconomic	334	1
 socioeconomically	180
-sociolinguist	0
+sociolinguist	0	1
 sociolinguistic	214
 sociolinguistically	0
 sociolinguistics	216
@@ -130014,7 +130014,7 @@ socket	352	1
 socket wrench	0
 sockeye	230
 sockeye salmon	0
-sockmaster	0
+sockmaster	0	1
 sockpuppet	139
 socle	143
 Socotra begonia	0
@@ -132000,7 +132000,7 @@ spirituous	134
 Spirochaeta	0
 Spirochaetaceae	0
 Spirochaetales	0
-spirochaete	0
+spirochaete	0	1
 spirochete	154
 Spirodela	0
 Spirodela polyrrhiza	0
@@ -133173,7 +133173,7 @@ Stanley Smith Stevens	0
 Stanley Steamer	0
 Stanleya	0
 Stanleya pinnata	0
-stannic	0
+stannic	0	1
 stannic chloride	0
 stannic sulfide	0
 stannite	0
@@ -133638,7 +133638,7 @@ steganography	183
 Steganopus	0
 Steganopus tricolor	0
 Stegocephalia	0
-stegosaur	0
+stegosaur	0	1
 stegosaurus	212
 Stegosaurus stenops	0
 Steichen	185
@@ -133666,7 +133666,7 @@ Stellaria holostea	0
 Stellaria media	0
 stellate	208
 stellate venule	0
-stellation	0
+stellation	0	1
 Steller	207
 Steller sea lion	0
 Steller's sea cow	0
@@ -133796,7 +133796,7 @@ steps	473	1
 stepsister	245
 stepson	285	1
 stepwise	226
-steradian	0
+steradian	0	1
 stercobilinogen	0
 stercolith	0
 Stercorariidae	0
@@ -135630,7 +135630,7 @@ subservient	283	1
 subserviently	0
 subservientness	0
 subset	353	1
-subshrub	0
+subshrub	0	1
 subside	288	1
 subsidence	271	1
 subsidiarity	203
@@ -136436,7 +136436,7 @@ superoxide anion	0
 superoxide dismutase	0
 superpatriotic	0
 superpatriotism	0
-superphylum	0
+superphylum	0	1
 superposable	0
 superpose	107
 superposition	259	1
@@ -136699,7 +136699,7 @@ Surinam toad	0
 Suriname	262
 Suriname River	0
 Surinamese monetary unit	0
-surjection	0
+surjection	0	1
 surjective function	0
 surlily	0
 surliness	127
@@ -136956,7 +136956,7 @@ swamp sunflower	0
 swamp white oak	0
 swamp willow	0
 swamped	299	1
-swamphen	0
+swamphen	0	1
 swampland	201
 swampy	276	1
 swampy beggar-ticks	0
@@ -137332,7 +137332,7 @@ swordsman	283	1
 swordsmanship	224
 swordsmith	154
 swordswoman	148
-swordtail	0
+swordtail	0	1
 sworn	390	1
 swosh	0
 swot	267	1	swotted swotting
@@ -139373,7 +139373,7 @@ television transmitter	0
 television tube	0
 television-camera tube	0
 televisuality	0
-televize	0
+televize	0	1
 teleworking	160
 telex	234
 telex machine	0
@@ -139600,7 +139600,7 @@ Tennessee River	0
 Tennessee walker	0
 Tennessee walking horse	0
 Tennessee Williams	0
-tennessine	0
+tennessine	0	1
 Tenniel	159
 tennis	435	1
 tennis ball	0
@@ -139638,7 +139638,7 @@ tenpin	162
 tenpin bowling	0
 tenpins	0
 tenpounder	0
-tenrec	0
+tenrec	0	1
 Tenrec ecaudatus	0
 Tenrecidae	0
 tense	395	1
@@ -139992,7 +139992,7 @@ Tetraclinis articulata	0
 tetracontagon	0
 tetracycline	248
 tetrad	206
-tetradecagon	0
+tetradecagon	0	1
 tetradecahedron	0
 tetradecanoic acid	0
 tetraethyl lead	0
@@ -140405,7 +140405,7 @@ therapeutically	225
 therapeutics	320
 Theraphosidae	0
 therapist	397	1
-therapsid	0
+therapsid	0	1
 Therapsida	0
 therapy	452	1
 Theravada	222
@@ -141880,7 +141880,7 @@ tittle-tattle	0
 tittup	0		tittupped tittupping
 titty	301	1
 titular	290	1
-titulary	0
+titulary	0	1
 Titus	332
 Titus Flavius Domitianus	0
 Titus Flavius Sabinus Vespasianus	0
@@ -142438,7 +142438,7 @@ topknot	197
 topknotted	0
 topless	336	1
 topmast	151
-topminnow	0
+topminnow	0	1
 topmost	245
 topnotch	202
 topognosia	0
@@ -143016,7 +143016,7 @@ tragicomedy	192
 tragicomic	176
 tragicomical	0
 tragifarce	0
-tragopan	0
+tragopan	0	1
 Tragopogon	0
 Tragopogon dubius	0
 Tragopogon porrifolius	0
@@ -143122,7 +143122,7 @@ trans fatty acid	0
 trans-Alaska pipeline	0
 Trans-Alaska Pipeline System	0
 transact	267	1
-transactinide	0
+transactinide	0	1
 transaction	421	1
 transaction cost	0
 transaction file	0
@@ -143702,7 +143702,7 @@ tri-chad	0
 tri-iodomethane	0
 tri-iodothyronine	0
 triacetate	139
-triacontagon	0
+triacontagon	0	1
 triacontahedron	0
 triad	323	1
 Triaenodon	0
@@ -143889,7 +143889,7 @@ tricyclic antidepressant drug	0
 Tridacna	116
 Tridacna gigas	0
 Tridacnidae	0
-tridecagon	0
+tridecagon	0	1
 tridecahedron	0
 trident	327	1
 tridymite	0
@@ -144259,7 +144259,7 @@ tropical sprue	0
 tropical year	0
 tropical zone	0
 tropically	134
-tropicbird	0
+tropicbird	0	1
 tropics	316
 Tropidoclonion	0
 Tropidoclonion lineatum	0
@@ -144807,7 +144807,7 @@ tuppeny	0
 tupping season	0
 Tupungatito	0
 Tupungato	0
-turaco	0		touracos
+turaco	0	1	touracos
 turacou	0
 turakoo	0
 turban	295	1
@@ -146010,7 +146010,7 @@ uncarpeted	0
 uncarved	117
 uncase	0
 uncastrated	0
-uncategorised	0
+uncategorised	0	1
 uncategorized	229
 uncaught	156
 uncaulked	0
@@ -147996,7 +147996,7 @@ unsolvability	0
 unsolvable	232
 unsolved	328	1
 unsophisticated	257	1
-unsortable	0
+unsortable	0	1
 unsorted	193
 unsought	151
 unsound	272	1
@@ -148005,7 +148005,7 @@ unsounded	0
 unsoundness	126
 unsoured	0
 unsown	0
-unspaced	0
+unspaced	0	1
 unsparing	207
 unsparingly	138
 unspeakable	312	1
@@ -149063,7 +149063,7 @@ vaginismus	175
 vaginitis	170
 vaginocele	0
 vaginoscope	0
-vagitus	0
+vagitus	0	1
 Vagn Walfrid Ekman	0
 vagrancy	233
 vagrant	276	1
@@ -149146,7 +149146,7 @@ valise	201
 Valium	295
 Valkyrie	306
 Valle D'Aosta	0
-vallecula	0		valleculae
+vallecula	0	1	valleculae
 Valletta	241
 valley	472	1
 valley fever	0
@@ -150262,7 +150262,7 @@ vexatious litigation	0
 vexatiously	0
 vexed	281	1
 vexer	0
-vexillologist	0
+vexillologist	0	1
 vexillology	160
 vexing	258	1
 VFW	248
@@ -150823,7 +150823,7 @@ Visayan	163
 Visayan Islands	0
 Visayas	231
 Viscaceae	0
-viscacha	0
+viscacha	0	1
 viscera	235
 visceral	326	1
 visceral brain	0
@@ -151399,7 +151399,7 @@ vulvar	194
 vulvar slit	0
 vulvectomy	0
 vulvitis	125
-vulvovaginitis	0
+vulvovaginitis	0	1
 VX gas	0
 Vyacheslav Mikhailovich Molotov	0
 Vyacheslav Molotov	0
@@ -154523,7 +154523,7 @@ wisecrack	179
 wisely	362	1
 wiseness	0
 wisenheimer	0
-wisent	0
+wisent	0	1
 wish	518	1
 wish list	0
 wish well	0
@@ -156669,7 +156669,7 @@ Zygnemataceae	0
 Zygnematales	0
 Zygocactus	0
 Zygocactus truncatus	0
-zygodactyl	0
+zygodactyl	0	1
 zygodactyl foot	0
 zygoma	116
 zygomatic	208
