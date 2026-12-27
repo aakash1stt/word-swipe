@@ -98,12 +98,10 @@ def build(wn, ipa_dir, wiki):
     for d in words.values():
         for m in d['m']:
             m[1] = fixes.get(m[1], m[1])
+    for w, d in words.items():
+        d['m'] = [m for p in dict.fromkeys(m[0] for m in d['m']) for m in settle_ties(w, [x for x in d['m'] if x[0] == p], set())]
     if wiki and os.path.exists(wiki):
         add_wiktionary(words, wiki, ipa)
-    else:
-        for w, d in words.items():
-            groups = dict.fromkeys(m[0] for m in d['m'])
-            d['m'] = [m for p in groups for m in settle_ties(w, [x for x in d['m'] if x[0] == p], set())]
     return words
 
 
