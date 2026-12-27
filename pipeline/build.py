@@ -159,14 +159,16 @@ def usage_promote(words, z, dump):
     if not dump or not os.path.exists(dump):
         return json.load(open(path)) if os.path.exists(path) else {}
     edge = {w for w in words if COMMON <= z[w] < COMMON + .1 and words[w]['c'] and re.fullmatch('[a-z]{3,}', w)}
-    todo = {w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w)}
+    todo = {w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w)
+            and (w in NEW or words[w].get('wk'))}    # older words without a score are simply rare
     want, seen = edge | todo, collections.Counter()
     token = re.compile(r'(?<![\w-])[a-z]{3,}(?![\w-])')
     with bz2.open(dump, 'rt', encoding='utf8', errors='ignore') as f:
         for line in f:
             seen.update(want.intersection(token.findall(line)))
     line = max(3, sorted(seen[w] for w in edge)[len(edge) // 2])
-    good = {w: seen[w] for w in sorted(todo) if seen[w] >= line}
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    good = dict(sorted({**old, **{w: seen[w] for w in todo if seen[w] >= line}}.items()))
     json.dump(good, open(path, 'w'), indent=0)
     print('usage line', line, 'promoted', len(good), list(good)[:40])
     return good
