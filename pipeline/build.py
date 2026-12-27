@@ -160,7 +160,7 @@ def usage_promote(words, z, dump):
         return json.load(open(path)) if os.path.exists(path) else {}
     edge = {w for w in words if COMMON <= z[w] < COMMON + .1 and words[w]['c'] and re.fullmatch('[a-z]{3,}', w)}
     todo = {w for w in words if z[w] == 0 and re.fullmatch('[a-z]{4,}', w)
-            and (w in NEW or words[w].get('wk'))}    # older words without a score are simply rare
+            and w in NEW}    # older words without a score are simply rare
     want, seen = edge | todo, collections.Counter()
     token = re.compile(r'(?<![\w-])[a-z]{3,}(?![\w-])')
     with bz2.open(dump, 'rt', encoding='utf8', errors='ignore') as f:
