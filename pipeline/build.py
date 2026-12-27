@@ -136,7 +136,7 @@ OFFENSIVE = re.compile(r'offensive|ethnic slur|\bslur\b|derogatory|obscene|dispa
 def is_common(w, d, words, z):
     if z < COMMON or not re.fullmatch('[a-z]{3,}', w):
         return False
-    if re.search(r'fuck|shit|cunt|nigg|^cocks?$|wank|bollock', w):
+    if re.search(r'fuck|shit|cunt|nigg|^cocks?$|wank|bollock|porn|gangbang|^mong$|^noone$', w):
         return False
     if any(OFFENSIVE.search(m[1]) for m in d['m'][:3]):
         return False
