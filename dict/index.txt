@@ -6847,7 +6847,7 @@ antimuon	0
 antimycin	107
 antimycotic	0
 antimycotic agent	0
-antinatalism	0	1
+antinatalism	0
 antineoplastic	186
 antineoplastic antibiotic	0
 antineoplastic drug	0
@@ -10601,7 +10601,7 @@ autoecious	0
 autoerotic	177
 autoeroticism	0
 autoerotism	0
-autofellatio	0	1
+autofellatio	0
 autofluorescence	141
 autofluorescent	0
 autofocus	252	1
@@ -21909,7 +21909,7 @@ capon	219
 Capone	292
 caponise	0
 caponize	0
-caporegime	0	1
+caporegime	0
 Caporetto	142
 capote	259	1
 Capoten	0
@@ -23315,7 +23315,7 @@ cathartid	0
 Cathartidae	0
 Cathay	278
 Cathaya	0
-cathead	0	1
+cathead	0
 cathect	0
 cathectic	0
 cathedra	196
@@ -25604,7 +25604,7 @@ chili powder	0
 chili sauce	0
 chili vinegar	0
 chiliad	113
-chiliagon	0	1
+chiliagon	0
 chiliasm	0
 chiliast	0
 chiliastic	0
@@ -29078,7 +29078,7 @@ colorist	233
 colorize	157
 colorless	302	1
 colorlessness	0
-colorpoint	0	1
+colorpoint	0
 colors	446	1
 Colossae	113
 colossal	337	1
@@ -31631,7 +31631,7 @@ Copernicia alba	0
 Copernicia australis	0
 Copernicia cerifera	0
 Copernicia prunifera	0
-copernicium	0	1
+copernicium	0
 Copernicus	272
 copesetic	0
 copesettic	0
@@ -36444,7 +36444,7 @@ decigram	0
 decile	203
 deciliter	164
 decilitre	0
-decillion	0	1
+decillion	0
 decimal	328	1
 decimal digit	0
 decimal fraction	0
@@ -66895,7 +66895,7 @@ henceforward	178
 henchman	291	1
 henchwoman	105
 hencoop	0
-hendecagon	0	1
+hendecagon	0
 hendecahedron	0
 hendiadys	0
 Hendrik Antoon Lorentz	0
@@ -67038,7 +67038,7 @@ Hepburn	318
 Hephaestus	221
 Hephaistos	113
 heptad	106
-heptadecagon	0	1
+heptadecagon	0
 heptadecahedron	0
 heptadecanoic acid	0
 heptagon	133
@@ -67414,7 +67414,7 @@ hex nut	0
 hexachlorophene	0
 hexacosanoic acid	0
 hexad	0
-hexadecagon	0	1
+hexadecagon	0
 hexadecahedron	0
 hexadecanoic acid	0
 hexadecimal	242
@@ -70850,7 +70850,7 @@ iconography	288	1
 iconolatry	0
 iconology	135
 iconoscope	113
-icosagon	0	1
+icosagon	0
 icosahedral	179
 icosahedron	186		icosahedra
 icosidodecahedron	0
@@ -78869,7 +78869,7 @@ Kotoko language	0
 kotow	0
 koudou	0
 koumiss	0
-kouprey	0	1
+kouprey	0
 Koussevitzky	153
 Kovna	0
 Kovno	167
@@ -82573,7 +82573,7 @@ linguistically	269	1
 linguistics	343	1
 linguistics department	0
 lingulate	0
-linguolabial	0	1
+linguolabial	0
 lingustic	0
 Lingvo Kosmopolita	0
 liniment	189
@@ -83074,7 +83074,7 @@ liveried	184
 liverish	0
 liverleaf	0
 Livermore	294
-livermorium	0	1
+livermorium	0
 Liverpool	443
 Liverpudlian	183
 liverwort	137
@@ -92012,7 +92012,7 @@ Mosan	0
 Mosander	0
 Moschus	129
 Moschus moschiferus	0
-moscovium	0	1
+moscovium	0
 Moscow	442
 Moscow Kremlin	0
 Moselle	226
@@ -95704,7 +95704,7 @@ nihilistic	250	1
 nihilistic delusion	0
 nihility	0
 Nihon	254
-nihonium	0	1
+nihonium	0
 Niihau	146
 Niihau Island	0
 NIJ	178
@@ -96332,7 +96332,7 @@ nonhierarchic	0
 nonhierarchical	0
 nonhuman	251	1
 nonidentity	0
-nonillion	0	1
+nonillion	0
 nonimitative	0
 nonimmune	0
 nonindulgence	0
@@ -97863,7 +97863,7 @@ oconee bells	0
 ocotillo	164
 Oct	435
 octad	0
-octadecagon	0	1
+octadecagon	0
 octadecahedron	0
 octadecanoic acid	0
 octagon	291	1
@@ -98189,7 +98189,7 @@ oftentimes	309	1
 ofttimes	157
 Ogalala	0
 Ogalala language	0
-oganesson	0	1
+oganesson	0
 Ogcocephalidae	0
 Ogden	319
 Ogden Nash	0
@@ -104288,7 +104288,7 @@ pent	295	1
 pent-up	0
 pentacle	193
 pentad	144
-pentadecagon	0	1
+pentadecagon	0
 pentadecahedron	0
 pentaerythritol	139
 Pentagon	370
@@ -110329,7 +110329,7 @@ predawn	204
 predecease	114
 predecessor	382	1
 predecide	0
-predefine	0	1
+predefine	0
 predeposit	0
 predesign	0
 predestinarian	104
@@ -110415,7 +110415,7 @@ preferred stock	0
 prefiguration	121
 prefigurative	111
 prefigure	157
-prefile	0	1
+prefile	0
 prefill	0
 prefix	323	1
 prefix notation	0
@@ -112044,7 +112044,7 @@ protoctist family	0
 protoctist genus	0
 protoctist order	0
 Protoctista	0
-protogalaxy	0	1
+protogalaxy	0
 protogeometric	0
 protoheme	0
 protohemin	0
@@ -115452,7 +115452,7 @@ readability	275	1
 readable	329	1
 readably	0
 readapt	119
-readd	0	1
+readd	0
 readdress	137
 reader	434	1
 readership	312	1
@@ -115692,7 +115692,7 @@ rebirth	340	1
 reblast	0
 rebleach	0
 reblend	0
-reblock	0	1
+reblock	0
 reblog	189
 reboil	0
 rebolt	0
@@ -115758,7 +115758,7 @@ recasting	237
 recategorisation	0
 recategorise	0
 recategorization	0
-recategorize	0	1
+recategorize	0
 recce	222
 recco	175
 reccy	0
@@ -116975,7 +116975,7 @@ Rejoicing of the Law	0
 Rejoicing over the Law	0
 rejoin	319	1
 rejoinder	220
-rejoint	0	1
+rejoint	0
 rejudge	0
 rejumble	0
 rejustify	0
@@ -119704,7 +119704,7 @@ rocketry	224
 rockfish	223		rockfishes
 rockfoil	0
 Rockford	316
-rockhole	0	1
+rockhole	0
 Rockies	339
 rockiness	0
 rocking chair	0
@@ -130014,7 +130014,7 @@ socket	352	1
 socket wrench	0
 sockeye	230
 sockeye salmon	0
-sockmaster	0	1
+sockmaster	0
 sockpuppet	139
 socle	143
 Socotra begonia	0
@@ -133666,7 +133666,7 @@ Stellaria holostea	0
 Stellaria media	0
 stellate	208
 stellate venule	0
-stellation	0	1
+stellation	0
 Steller	207
 Steller sea lion	0
 Steller's sea cow	0
@@ -139373,7 +139373,7 @@ television transmitter	0
 television tube	0
 television-camera tube	0
 televisuality	0
-televize	0	1
+televize	0
 teleworking	160
 telex	234
 telex machine	0
@@ -139600,7 +139600,7 @@ Tennessee River	0
 Tennessee walker	0
 Tennessee walking horse	0
 Tennessee Williams	0
-tennessine	0	1
+tennessine	0
 Tenniel	159
 tennis	435	1
 tennis ball	0
@@ -139992,7 +139992,7 @@ Tetraclinis articulata	0
 tetracontagon	0
 tetracycline	248
 tetrad	206
-tetradecagon	0	1
+tetradecagon	0
 tetradecahedron	0
 tetradecanoic acid	0
 tetraethyl lead	0
@@ -143702,7 +143702,7 @@ tri-chad	0
 tri-iodomethane	0
 tri-iodothyronine	0
 triacetate	139
-triacontagon	0	1
+triacontagon	0
 triacontahedron	0
 triad	323	1
 Triaenodon	0
@@ -143889,7 +143889,7 @@ tricyclic antidepressant drug	0
 Tridacna	116
 Tridacna gigas	0
 Tridacnidae	0
-tridecagon	0	1
+tridecagon	0
 tridecahedron	0
 trident	327	1
 tridymite	0
@@ -147996,7 +147996,7 @@ unsolvability	0
 unsolvable	232
 unsolved	328	1
 unsophisticated	257	1
-unsortable	0	1
+unsortable	0
 unsorted	193
 unsought	151
 unsound	272	1
@@ -149063,7 +149063,7 @@ vaginismus	175
 vaginitis	170
 vaginocele	0
 vaginoscope	0
-vagitus	0	1
+vagitus	0
 Vagn Walfrid Ekman	0
 vagrancy	233
 vagrant	276	1
@@ -150262,7 +150262,7 @@ vexatious litigation	0
 vexatiously	0
 vexed	281	1
 vexer	0
-vexillologist	0	1
+vexillologist	0
 vexillology	160
 vexing	258	1
 VFW	248
