@@ -64150,7 +64150,7 @@ gum turpentine	0
 gum up	0
 gum-lac	0
 gum-like	0
-gumbo	270	1
+gumbo	270
 gumbo soil	0
 gumbo-limbo	0
 gumboil	0
@@ -129475,7 +129475,7 @@ smuggler	296	1
 smuggling	354	1
 smugly	239
 smugness	231
-smut	287	1	smutted smutting
+smut	287		smutted smutting
 smut fungus	0
 smut grass	0
 smutch	0
