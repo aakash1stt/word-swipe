@@ -137,6 +137,11 @@ def bag(text):
     return {re.sub(r'(ing|ed|es|s|er|ly)$', '', t) for t in re.findall('[a-z]{3,}', text.lower())} - STOP
 
 
+def near(a, b):
+    """stairway ~ stairs ~ staircase"""
+    return {x for x in a if any(x[:5] == y[:5] for y in b)}
+
+
 def settle_ties(w, senses, hint):
     """WordNet has usage counts for only some words. Without them, trust the learner dictionary's first
     meaning, and push down meanings that are really short for a phrase ('escalator clause')."""
@@ -145,7 +150,7 @@ def settle_ties(w, senses, hint):
     few = sum(m[4] for m in senses) < 8                  # a handful of counts from old books proves nothing
     def rank(m):
         level = 0 if few else -int(math.log(m[4] + 1, 3))
-        return (level, -len(bag(m[1] + ' ' + ' '.join(m[3])) & hint), any(x.startswith(w + ' ') for x in m[3]))
+        return (level, any(x.startswith(w + ' ') for x in m[3]), -len(near(bag(m[1] + ' ' + ' '.join(m[3])), hint)))
     return sorted(senses, key=rank)
 
 
