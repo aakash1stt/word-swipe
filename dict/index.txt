@@ -55760,7 +55760,7 @@ gang plough	0
 gang plow	0
 gang up	0
 gang-rape	0
-gangbang	261	1
+gangbang	261
 gangbanger	184
 gangboard	0
 gangdom	0
@@ -91356,7 +91356,7 @@ moneymaking	213
 moneyman	136
 moneywoman	0
 moneywort	0
-mong	299	1
+mong	299
 monger	261	1
 monggo	0
 mongo	252	1
@@ -96599,7 +96599,7 @@ noon	411	1
 noona	243
 Noonan's syndrome	0
 noonday	215
-noone	308	1
+noone	308
 noontide	130
 noose	298	1
 noosphere	141
@@ -109298,15 +109298,15 @@ porkholt	0
 porkpie	141
 porkpie hat	0
 porky	267	1
-porn	450	1
+porn	450
 porn merchant	0
 porn star	0
-porno	336	1
+porno	336
 pornographer	202
-pornographic	318	1
+pornographic	318
 pornographically	0
-pornography	366	1
-pornstar	284	1
+pornography	366
+pornstar	284
 Poronotus triacanthus	0
 poroporo	0
 porose	0
