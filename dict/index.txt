@@ -15124,7 +15124,7 @@ biracial	262	1
 biradial	0
 biradially	0
 biramous	105
-birch	350
+birch	350	1
 birch bark	0
 birch beer	0
 birch family	0
@@ -88091,7 +88091,7 @@ mediator	329	1
 mediatorial	101
 mediatory	0
 mediatrix	138
-medic	342	1
+medic	342
 Medicago	179
 Medicago arborea	0
 Medicago echinus	0
@@ -102235,7 +102235,7 @@ pantheism	214
 pantheist	175
 pantheistic	184
 pantheon	322	1
-panther	365	1
+panther	365
 panther cat	0
 panther lily	0
 Panthera	197
@@ -103617,7 +103617,7 @@ PDFLP	0
 pdl	225
 pe	372
 pe-tsai	0
-pea	354		pease
+pea	354	1	pease
 pea bean	0
 pea crab	0
 pea family	0
@@ -113023,7 +113023,7 @@ punitory	0
 Punjab	369
 Punjabi	316
 Punjabi language	0
-punk	420
+punk	420	1
 punk rock	0
 punk rocker	0
 punkah	113
