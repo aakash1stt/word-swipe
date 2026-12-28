@@ -96,7 +96,6 @@ function card(i) {
   const w = trail[i], el = document.createElement('article');
   el.className = 'card'; el.style.background = `var(--${COLORS[i % COLORS.length]})`;
   el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><div class="senses"></div>`;
-  if (w.length > 11) el.firstChild.style.fontSize = Math.max(26, 44 * 11 / w.length) + 'px';
   el.querySelector('.ipa').onclick = e => { e.stopPropagation(); say(w); };
   cards.set(i, el);
   el.ready = entry(w).then(d => {
@@ -119,9 +118,23 @@ function blocks(d, w, g) {
       (i ? (x && !same ? eg(x, w) : '') : `<div class="gap">${x ? eg(x, w) : ''}</div>`) + '</div>';
   }).join('');
 }
+/* A word never breaks across lines: shrink it until its longest part fits the space it really has. */
+function whole(h) {
+  if (!h?.isConnected) return;
+  h.style.fontSize = '';
+  let px = parseFloat(getComputedStyle(h).fontSize);
+  for (let i = 0; i < 6 && px > 14 && h.scrollWidth > h.clientWidth; i++) h.style.fontSize = (px = Math.max(14, Math.floor(px * h.clientWidth / h.scrollWidth))) + 'px';
+}
+function entryFits() {
+  whole($('#entry h2'));
+  const head = $('#entry .head'); if (!head) return;
+  head.classList.remove('tight');
+  const p = head.querySelector('span'); if (p.scrollWidth > p.clientWidth) head.classList.add('tight');   // sound on its own line
+}
 /* Small screen or long text: first drop second meanings of a type, then extra examples, then the last type. */
 function fit(el) {
   if (!el.isConnected) return;
+  whole(el.firstChild);
   const last = q => [...el.querySelectorAll(q)].pop();
   while (el.firstChild.offsetTop < 24) {
     const x = last('.sense.same') || last('.sense:not(:first-child) .eg') || (el.querySelector('.sense + .sense') && last('.eg')) || last('.sense:not(:first-child)');
@@ -192,7 +205,7 @@ async function openEntry(w, deeper) {
   }
   $('#entry').innerHTML = `<h2>${esc(w)}</h2><div class="head"><button class="say" aria-label="Listen">${icon('sound')}</button><span>${ipa(d.p || g?.ipa)}</span>` +
     `<button class="sv" aria-label="Save"></button><button class="sh" aria-label="Share">${icon('share')}</button></div>${html}</ol>`;
-  $('#entry').scrollTop = 0;
+  $('#entry').scrollTop = 0; entryFits();
   $('#entry .say').onclick = () => say(w);
   $('#entry .sv').onclick = () => toggleSave(w);
   $('#entry .sh').onclick = () => { const t = `${w} (${d.m[0][0]}): ${d.m[0][1]}`; window.Native ? Native.share(t) : navigator.share?.({ text: t }); };
@@ -365,6 +378,7 @@ async function ask() {
   const d = await entry(w);
   $('#quiz').innerHTML = `<div class="top"><button aria-label="Close">${icon('close')}</button><div class="track"><i style="width:${quiz.n / quiz.total * 100}%"></i></div></div>
     <div class="face"><h1>${esc(w)}</h1><div class="hint">${icon('cards')}</div></div><div class="ans"></div>`;
+  whole($('#quiz h1'));
   $('#quiz .top button').onclick = endQuiz;
   $('#quiz .face').onclick = () => {
     if ($('#quiz .def')) return say(w);
@@ -406,5 +420,6 @@ window.onBack = () => {
   else if (document.body.dataset.tab !== 'random') go('random'); else return false;
   return true;
 };
-addEventListener('resize', () => { if (at >= 0) { place(); cards.forEach(fit); } });
+addEventListener('resize', () => { if (at >= 0) { place(); cards.forEach(fit); } entryFits(); whole($('#quiz h1')); });
+document.fonts?.ready.then(() => { cards.forEach(fit); entryFits(); });
 loadIndex().then(() => { drag(); at = 0; card(0); go('random'); show(0); });
