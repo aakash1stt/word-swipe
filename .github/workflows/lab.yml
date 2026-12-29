@@ -5,7 +5,10 @@ jobs:
   x:
     runs-on: ubuntu-latest
     steps:
-      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          curl -fsSL --retry 3 -o simple.jsonl.gz https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz
-          gh release upload dictionary simple.jsonl.gz --clobber
+          set -o pipefail
+          curl -fsSL --retry 3 https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl | python3 pipeline/wikt.py dict/index.txt wikt.jsonl.gz
+          gh release upload dictionary wikt.jsonl.gz --clobber
