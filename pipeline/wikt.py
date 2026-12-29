@@ -1,6 +1,10 @@
 """Reads the full English Wiktionary (JSON lines on stdin) and keeps only what ranking needs, for our own words."""
 import collections, gzip, json, sys
 
+ROOTS = {'bor', 'bor+', 'borrowed', 'ubor', 'ubor+', 'unadapted borrowing', 'lbor', 'lbor+', 'learned borrowing', 'slbor', 'obor',
+         'der', 'der+', 'derived', 'uder', 'uder+', 'inh', 'inh+', 'inherited', 'cal', 'calque', 'clq', 'af', 'affix', 'suffix', 'prefix', 'compound', 'com',
+         'blend', 'clipping', 'back-formation', 'bf', 'named-after', 'onomatopoeic', 'onom'}
+
 want = {l.split('\t')[0] for l in open(sys.argv[1], encoding='utf8')}
 n = 0
 with gzip.open(sys.argv[2], 'wt', encoding='utf8') as out:
@@ -20,7 +24,9 @@ with gzip.open(sys.argv[2], 'wt', encoding='utf8') as out:
                    'y': [x.get('word') for x in s.get('synonyms', [])][:8],
                    'x': [(x.get('text') or '')[:200] for x in s.get('examples', []) if x.get('type') not in ('quotation', 'quote')][:3]}
                   for s in e.get('senses', [])]
-        out.write(json.dumps({'w': w, 'p': e.get('pos'), 's': senses, 'tr': votes}, ensure_ascii=False) + '\n')
+        root = next((t for t in e.get('etymology_templates', []) if t.get('name') in ROOTS), None)      # where it came from, nearest step first
+        et = [root['name'], (root.get('args') or {}).get('2', ''), (root.get('expansion') or '')[:140]] if root else None
+        out.write(json.dumps({'w': w, 'et': et, 'p': e.get('pos'), 's': senses, 'tr': votes}, ensure_ascii=False) + '\n')
         n += 1
 print('Wiktionary entries', n)
 if n < 40000:
