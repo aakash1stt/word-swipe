@@ -313,6 +313,10 @@ def main():
     if len(a) > 5 and os.path.exists(a[4]) and os.path.isdir(a[5]):
         from senses import Ranker
         ranker = Ranker(a[4], a[5], {w for w in words if w.islower()})
+    origin = {}
+    if ranker:
+        import origins
+        origin = origins.load(a[4])
     ranked = 0
     case, dropped = letter_case(words, a[3] if len(a) > 3 else None), collections.defaultdict(list)
     shards, lines, pool, ex, many = [{} for _ in range(SHARDS)], [], 0, 0, 0
@@ -347,6 +351,8 @@ def main():
         out = {'m': [m[:4] for m in d['m']]}
         if 'p' in d:
             out['p'] = d['p']
+        if w in origin:
+            out['o'] = origin[w]
         if len(picks) > 1:
             out['k'] = picks
             many += common

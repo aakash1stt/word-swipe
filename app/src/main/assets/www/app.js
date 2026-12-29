@@ -95,13 +95,14 @@ function card(i) {
   if (cards.has(i)) return cards.get(i);
   const w = trail[i], el = document.createElement('article');
   el.className = 'card'; el.style.background = `var(--${COLORS[i % COLORS.length]})`;
-  el.innerHTML = `<h1>${esc(w)}</h1><button class="ipa">${icon('sound')}<span></span></button><div class="senses"></div>`;
+  el.innerHTML = `<h1>${esc(w)}</h1><p class="from" hidden></p><button class="ipa">${icon('sound')}<span></span></button><div class="senses"></div>`;
   el.querySelector('.ipa').onclick = e => { e.stopPropagation(); say(w); };
   cards.set(i, el);
   el.ready = entry(w).then(d => {
     const g = kept(w, d); el.data = d;
     el.querySelector('.ipa span').innerHTML = ipa(d.p || g?.ipa);
     el.querySelector('.senses').innerHTML = blocks(d, w, g);
+    const from = el.querySelector('.from'); from.hidden = !d.o; from.textContent = d.o ? 'from ' + d.o : '';
     el.classList.toggle('many', (d.k || [0]).length > 1);
     el.need = !(d.m[0][2][0] || g);
     fit(el);
@@ -203,7 +204,7 @@ async function openEntry(w, deeper) {
     html += `<li>${esc(def)}${xs ? xs.map(x => eg(x, w)).join('') : '<div class="gap"></div>'}` +
       (syn.length ? `<div class="syn">${syn.map(s => `<button data-w="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '') + '</li>';
   }
-  $('#entry').innerHTML = `<h2>${esc(w)}</h2><div class="head"><button class="say" aria-label="Listen">${icon('sound')}</button><span>${ipa(d.p || g?.ipa)}</span>` +
+  $('#entry').innerHTML = `<h2>${esc(w)}</h2>${d.o ? `<p class="from">from ${esc(d.o)}</p>` : ''}<div class="head"><button class="say" aria-label="Listen">${icon('sound')}</button><span>${ipa(d.p || g?.ipa)}</span>` +
     `<button class="sv" aria-label="Save"></button><button class="sh" aria-label="Share">${icon('share')}</button></div>${html}</ol>`;
   $('#entry').scrollTop = 0; entryFits();
   $('#entry .say').onclick = () => say(w);

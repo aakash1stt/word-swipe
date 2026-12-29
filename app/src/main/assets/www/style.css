@@ -110,3 +110,4 @@ body[data-tab=random] #random,body[data-tab=search] #search,body[data-tab=mine] 
 }
 
 .head.tight{flex-wrap:wrap}.head.tight span{order:-1;flex:0 0 100%}.head.tight .say{margin-right:auto}
+.from{font:italic 400 16px/1.3 Noto,serif;opacity:.7;margin-top:6px}.from+.ipa{margin-top:12px}#entry .from{color:var(--soft);opacity:1}

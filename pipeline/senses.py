@@ -204,7 +204,7 @@ class Ranker:
                 if rival > sim + .02:
                     twin, sim = None, 0
             shared = len(set(self.bow(text, w)) & set(self.bow(old[twin][1], w))) if twin is not None else 0
-            ex, syn = [t for t in (re.split(r'\s{3,}|\n', t.strip())[0] for t in s['x']) if 12 < len(t) < 140 and '\n' not in t][:2], [y for y in s['y'] if y and ' ' not in y][:6]
+            ex, syn = [t for t in (re.split(r'\s{3,}|\n', t.strip())[0] for t in s['x'] if not re.search(r'quotations using this|Citations:', t)) if 12 < len(t) < 140 and '\n' not in t][:2], [y for y in s['y'] if y and ' ' not in y][:6]
             if twin is not None and (sim > .8 or sim > .62 and shared):
                 used.add(twin)
                 o = old[twin]
