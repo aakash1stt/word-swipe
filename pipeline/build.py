@@ -256,7 +256,7 @@ def letter_case(words, dump):
     """The frequency list ignores capitals, so 'ira' looks common because of people called Ira. Count how often
     each word is written small and how often as a name (capital in the middle of a sentence)."""
     path = f'{HERE}/case.tsv'
-    if dump and os.path.exists(dump):
+    if dump and os.path.exists(dump) and (not os.path.exists(path) or os.environ.get('GITHUB_EVENT_NAME') == 'schedule'):   # slow, so monthly only
         want = {w for w in words if re.fullmatch('[a-z]{3,}', w) and zipf_frequency(w, 'en') >= COMMON}
         small, name = collections.Counter(), collections.Counter()
         low, cap = re.compile(r'(?<![\w-])[a-z]{3,}(?![\w-])'), re.compile(r'(?<=[a-z,] )(?:[A-Z][a-z]{2,}|[A-Z]{3,})(?![\w-])')
@@ -293,6 +293,8 @@ def usage_promote(words, z, dump):
 
 
 NEW = set()
+KEEP = set('frank miller turkey polish mason grand avenue bureau august griffin observatory arctic duchess premiership '
+           'hulk titanic gothic ultra trek dame united honourable marshal protestant'.split())      # often names, but words worth knowing
 
 def main():
     global NEW
@@ -322,8 +324,11 @@ def main():
             taught = any(m[4] == -1 for m in d['m'])         # the learner dictionary has it as a word of its own
             why = ranker.not_a_word_to_learn(w, words, taught) if ranker else None
             small, name = case.get(w, (0, 0))
-            if not why and name + small >= 5 and small < (.04 if taught else .35) * (small + name):
-                why = 'name'
+            if not why and name + small >= 5 and w not in KEEP:
+                share = small / (small + name)
+                # titles are capitalised too (Mighty, Velvet), so a well-translated small-letter meaning saves a word
+                if share < (.035 if taught or ranker and ranker.votes(w) >= 12 else .35):
+                    why = 'name'
             if why:
                 dropped[why].append(w)
                 fine = False
