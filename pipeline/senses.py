@@ -112,6 +112,18 @@ class Ranker:
             out = self.senses(alts.most_common(1)[0][0], True) + out
         return out
 
+    def not_a_word_to_learn(self, w, words, taught):
+        """'placed' and 'lowest' are only forms of place and low; 'ira' is not an English word at all."""
+        if taught:
+            return None
+        entries = self.W.get(w, [])
+        if not entries:
+            return 'not in Wiktionary' if not words[w]['c'] else None
+        base = next((x for e in entries for s in e['s'] if 'form-of' in s['t'] for x in s['a'] if x and x != w and x in words), None)
+        if base and max([s['tr'] for s in self.senses(w) if not s['t'] & DEAD] or [0]) < 10:
+            return 'form'
+        return None
+
     def ranked(self, w, old):
         ss = self.senses(w)
         v = self.vec(w)

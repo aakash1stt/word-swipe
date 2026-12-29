@@ -252,6 +252,24 @@ def is_common(w, d, words, z):
     return True
 
 
+def letter_case(words, dump):
+    """The frequency list ignores capitals, so 'ira' looks common because of people called Ira. Count how often
+    each word is written small and how often as a name (capital in the middle of a sentence)."""
+    path = f'{HERE}/case.tsv'
+    if dump and os.path.exists(dump):
+        want = {w for w in words if re.fullmatch('[a-z]{3,}', w) and zipf_frequency(w, 'en') >= COMMON}
+        small, name = collections.Counter(), collections.Counter()
+        low, cap = re.compile(r'(?<![\w-])[a-z]{3,}(?![\w-])'), re.compile(r'(?<=[a-z,] )(?:[A-Z][a-z]{2,}|[A-Z]{3,})(?![\w-])')
+        with bz2.open(dump, 'rt', encoding='utf8', errors='ignore') as f:
+            for line in f:
+                small.update(want.intersection(low.findall(line)))
+                name.update(want.intersection(t.lower() for t in cap.findall(line)))
+        open(path, 'w').write(''.join(f'{w}\t{small[w]}\t{name[w]}\n' for w in sorted(want)))
+    if not os.path.exists(path):
+        return {}
+    return {w: (int(a), int(b)) for w, a, b in (l.rstrip('\n').split('\t') for l in open(path))}
+
+
 def usage_promote(words, z, dump):
     """New words are too young for the frequency list, so count in how many places they appear in this
     month's Simple English Wikipedia, and compare with words that sit right at the 'common' line."""
@@ -294,11 +312,22 @@ def main():
         from senses import Ranker
         ranker = Ranker(a[4], a[5], {w for w in words if w.islower()})
     ranked = 0
+    case, dropped = letter_case(words, a[3] if len(a) > 3 else None), collections.defaultdict(list)
     shards, lines, pool, ex, many = [{} for _ in range(SHARDS)], [], 0, 0, 0
     bent = {f for w, d in words.items() for f in d.get('f', []) if f != w}      # sent, went: forms, not words to learn
     for w in sorted(words, key=lambda w: (w.lower(), w)):
         d = words[w]
-        common = is_common(w, d, words, z[w]) and not (w in bent and d['c'] < 3) or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
+        fine = is_common(w, d, words, z[w]) and not (w in bent and d['c'] < 3)
+        if fine:
+            taught = any(m[4] == -1 for m in d['m'])         # the learner dictionary has it as a word of its own
+            why = ranker.not_a_word_to_learn(w, words, taught) if ranker else None
+            small, name = case.get(w, (0, 0))
+            if not why and name + small >= 5 and small < (.04 if taught else .35) * (small + name):
+                why = 'name'
+            if why:
+                dropped[why].append(w)
+                fine = False
+        common = fine or (w in promoted and not any(OFFENSIVE.search(m[1]) for m in d['m'][:3]))
         pool += common
         lines.append('\t'.join([w, str(round(z[w] * 100)), '1' if common else '', ' '.join(d.get('f', []))]).rstrip('\t'))
         better = ranker.merge(w, [list(m) for m in d['m']]) if ranker and w.islower() else None
@@ -322,6 +351,8 @@ def main():
     open(idx, 'w', encoding='utf8').write('\n'.join(lines) + '\n')
     json.dump({'version': int(time.strftime('%Y%m%d%H')), 'words': len(words), 'random': pool, 'new': len(NEW)},
               open(f'{OUT}/version.json', 'w'))
+    for why, ws in dropped.items():
+        print('left out of Random,', why, len(ws), ' '.join(sorted(ws, key=lambda w: -z[w])[:160]))
     print('words', len(words), 'random', pool, 'first meaning has example', ex, 'cards with 2-3 meanings', many, 'ranked by use', ranked, 'new', len(NEW))
 
 
