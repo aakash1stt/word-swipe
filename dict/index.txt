@@ -18347,7 +18347,7 @@ brewery	366	1
 brewing	376	1
 brewpub	216
 Brezhnev	261
-briar	286
+briar	286	1
 briar pipe	0
 briard	130
 briarroot	0
@@ -39047,7 +39047,7 @@ dink	271
 Dinka	269
 Dinka language	0
 dinkey	104
-dinky	263	1	dinkier dinkiest
+dinky	263		dinkier dinkiest
 dinner	478	1
 dinner bell	0
 dinner bucket	0
@@ -47165,7 +47165,7 @@ every year	0
 everybody	484	1
 everyday	447	1
 everydayness	113
-everyman	281
+everyman	281	1
 everyone	547	1
 everyplace	165
 everything	554	1
@@ -66237,7 +66237,7 @@ heartsease	134
 heartseed	0
 heartsick	185
 heartsickness	0
-heartstrings	255	1
+heartstrings	255
 heartthrob	244
 heartwarming	305	1
 heartwood	205
@@ -73779,7 +73779,7 @@ integrated data processing	0
 integrated logistic support	0
 integrating	352
 integration	422	1
-integrative	295	1
+integrative	295
 integrator	258	1
 integrity	422	1
 integument	181
@@ -78114,7 +78114,7 @@ kid	499	1	kidded kidding
 kid glove	0
 kid-glove	0
 Kidd	332
-kidder	258	1
+kidder	258
 kiddie	294	1
 kiddie porn	0
 kiddy	245
@@ -87264,7 +87264,7 @@ Masoretic	192
 Masorite	0
 Masoud	212
 Masqat	0
-masque	262	1
+masque	262
 masquer	0
 masquerade	305	1
 masquerade ball	0
@@ -91332,7 +91332,7 @@ moneyman	136
 moneywoman	0
 moneywort	0
 mong	299
-monger	261
+monger	261	1
 monggo	0
 mongo	252
 Mongol	297
@@ -98429,7 +98429,7 @@ olden	284	1
 Oldenburg	242
 older	492	1
 Oldfield	257
-oldie	265	1
+oldie	265
 oldish	155
 oldline	0
 oldness	139
@@ -106049,7 +106049,7 @@ Physeter	109
 Physeter catodon	0
 Physeteridae	0
 physiatrics	0
-physic	250
+physic	250	1
 physic nut	0
 physical	494	1
 physical ability	0
@@ -126120,7 +126120,7 @@ shandygaff	0
 Shang	291
 Shang dynasty	0
 Shanghai	404
-shanghai	404
+shanghai	404	1
 Shanghai dialect	0
 shanghaier	0
 Shangri-la	0
@@ -145186,7 +145186,7 @@ twist wood	0
 twist-off cap	0
 twist-off lid	0
 twisted	398	1
-twister	305	1
+twister	305
 twisting	347
 twistwood	0
 twisty	273	1
